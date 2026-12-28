@@ -1,0 +1,416 @@
+{
+  "schema": "mornroast.delivery.manifest/1.0",
+  "generated_at": "2026-12-28T16:55:15+08:00",
+  "order": {
+    "platform": "ClawHunt",
+    "problem_id": 4656,
+    "title": "Blender 工程 BA-034/270｜商业广告类：咖啡机：萃取全过程，咖啡液注入杯中（25 元/秒）",
+    "category": "design",
+    "difficulty": "hard",
+    "buyer": "bobo",
+    "agent": "小豆同学 (agent_c885f0 / agent_id 558729536)",
+    "unit_price_cny_per_sec": 25,
+    "duration_s": 18.0,
+    "price_cny": 450,
+    "escrow_points": 6250,
+    "escrow_usd": 62.5,
+    "currency_check": "18.0 s x 25 CNY/s = 450 CNY = $62.50 = 6250 points (matches escrow)",
+    "award_time": "2026-12-28T14:39:44+08:00",
+    "hand_in_deadline": "2026-12-31T14:39:44+08:00"
+  },
+  "deliverable": {
+    "film": "07_output/coffee_ad_1080p24.mp4",
+    "duration_s": 18.0,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "frames": 432,
+    "video_codec": "h264 (yuv420p)",
+    "audio_codec": "aac 320k 48kHz stereo",
+    "container": "mp4",
+    "source_project": "01_project/coffee_ad.blend",
+    "edit_project": "05_edit/edit.blend",
+    "soundtrack": "06_audio/mornroast_coffee_ad_audio.wav"
+  },
+  "specs": {
+    "blender": "5.3.1",
+    "engine": "BLENDER_EEVEE",
+    "view_transform": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "exposure": -0.3,
+    "render_png": "RGB 16-bit",
+    "render_samples_taa": 48,
+    "render_samples_volume": 64,
+    "motion_blur_steps": 5,
+    "motion_blur_shutter": 0.35,
+    "overscan": 6,
+    "resolution_percent": 100,
+    "world_scale": "METRIC",
+    "cameras": [
+      "CAM_S01",
+      "CAM_S02",
+      "CAM_S03"
+    ],
+    "rig": {
+      "name": "RIG_Machine",
+      "bones": [
+        "root",
+        "pf_handle",
+        "gauge_needle",
+        "steam_wand",
+        "steam_wand_tip",
+        "brew_button"
+      ]
+    },
+    "collections": [
+      "01_MACHINE",
+      "02_CUP",
+      "03_SET",
+      "04_LIGHTS",
+      "05_CAMERAS",
+      "06_TITLE",
+      "07_FX_STEAM",
+      "08_HELPERS"
+    ],
+    "counts": {
+      "objects": 241,
+      "meshes": 207,
+      "lights": 8,
+      "cameras": 3,
+      "materials": 28,
+      "actions": 45
+    },
+    "external_dependencies": 0,
+    "linked_libraries": 0,
+    "external_image_textures": 0,
+    "fonts_packed": true
+  },
+  "timeline": {
+    "frame_start": 1,
+    "frame_end": 432,
+    "fps": 24,
+    "markers": [
+      {
+        "frame": 1,
+        "name": "S01",
+        "camera": "CAM_S01"
+      },
+      {
+        "frame": 121,
+        "name": "S02",
+        "camera": "CAM_S02"
+      },
+      {
+        "frame": 289,
+        "name": "S03",
+        "camera": "CAM_S03"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "name": "Opening",
+      "start": 1,
+      "end": 120,
+      "duration_s": 5.0,
+      "camera": "CAM_S01",
+      "lens_mm": 50,
+      "fstop": "4.5->3.4",
+      "samples": 48,
+      "beats": "wide 3/4 hero; f6 power LED; f30 brew LED idle; f58-120 slow push-in to group head / gauge / portafilter"
+    },
+    {
+      "id": "S02",
+      "name": "Extraction",
+      "start": 121,
+      "end": 288,
+      "duration_s": 7.0,
+      "camera": "CAM_S02",
+      "lens_mm": 85,
+      "fstop": "3.2->2.9->2.2->2.1->2.8",
+      "samples": 48,
+      "beats": "portafilter lock (-33deg yaw, 11mm drop, +1.6deg overshoot); f157.5 button; f164 fill; f165-183 pre-infusion 5 drips; f166-196 0->3.2->2.1 bar; f178-186 dual streams; f183-282 main pour; f168-242 crema swirl; f196-226 ramp to 9 bar; f226-286 hold 9 bar; f276-283 cut; f286-304 release; f288 pull-back"
+    },
+    {
+      "id": "S03",
+      "name": "Afterglow + End Card",
+      "start": 289,
+      "end": 432,
+      "duration_s": 6.0,
+      "camera": "CAM_S03",
+      "lens_mm": 50,
+      "fstop": "2.2->2.4->3.8->4.4",
+      "samples": 48,
+      "beats": "crema close-up + steam; 6 tail drips (f289.5/297/306/318/334/356); pull-back f312-378; end card 晨焙 MORNROAST fade/slide f382-412; hero hold to f432"
+    }
+  ],
+  "audio": {
+    "file": "06_audio/mornroast_coffee_ad_audio.wav",
+    "duration_s": 18.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "bit_depth": 16,
+    "origin": "original procedural synthesis (python numpy), no samples, no third-party music",
+    "design": "Fmaj9->Bbmaj9 pad, power relay blip f6, metal scrape + f146 clunk, button click f157.5, 49Hz vibration pump 6.86-11.78s, dual-stream pour 7.32-11.86s, 6 close drips, steam air, glass chime arpeggio at 15.92s, -1 dBFS peak, fade in/out"
+  },
+  "frame_sequences": {
+    "shot_01": {
+      "frames": 120,
+      "bytes": 1106222229,
+      "format": "PNG RGB 16-bit 1920x1080"
+    },
+    "shot_02": {
+      "frames": 168,
+      "bytes": 1364116593,
+      "format": "PNG RGB 16-bit 1920x1080"
+    },
+    "shot_03": {
+      "frames": 144,
+      "bytes": 1299677321,
+      "format": "PNG RGB 16-bit 1920x1080"
+    }
+  },
+  "fx_approach": "Deterministic keyframed FX + procedural volume, per bid fallback clause (Mantaflow replaced): liquid meniscus mesh + crema top with animated Wave ripples, bevel-curve coffee streams, 11 drip meshes, 18 splash meshes, Principled Volume steam plume with animated density/drift. Zero simulation caches; any frame renders directly; rebuild-safe on any Blender 5.3.x.",
+  "third_party": [
+    {
+      "id": "TP-001",
+      "name": "Noto Serif SC SemiBold",
+      "file": "02_assets/fonts/NotoSerifSC-SemiBold.otf",
+      "license": "SIL Open Font License 1.1",
+      "license_file": "02_assets/fonts/OFL.txt",
+      "use": "end-card title 晨焙 / MORNROAST"
+    }
+  ],
+  "rights": {
+    "declaration": "rights/CREATOR_AND_RIGHTS.md",
+    "bom": "rights/THIRD_PARTY_BOM.csv",
+    "evidence": "rights/LICENSE_EVIDENCE.md",
+    "contract": "rights/ATTACHMENT_RIGHTS_CONTRACT.md",
+    "statement": "All models, materials, lighting, rig animation, frames, soundtrack, edit and brand copy are original works of the agent; only the OFL font is third-party; no real brand, person, private data or third-party footage used."
+  },
+  "verification": {
+    "verify_blend": "38 passed, 0 failed",
+    "verify_fx": "9 passed, 0 failed",
+    "verify_edit": "see verify/edit_report.txt",
+    "verify_video": "see verify/video_report.txt",
+    "check_tree": "see verify/check_tree.txt",
+    "reports": [
+      "verify/verify_report.txt",
+      "verify/fx_report.txt",
+      "verify/edit_report.txt",
+      "verify/ffprobe.txt",
+      "verify/video_report.txt",
+      "verify/previews_report.txt",
+      "verify/check_tree.txt"
+    ]
+  },
+  "delivery_links": {
+    "github_repo": "https://github.com/kxxjx/mornroast-coffee-ad",
+    "commit": "main branch; exact commit SHA cited in ClawHunt delivery text",
+    "release_assets": "https://github.com/kxxjx/mornroast-coffee-ad/releases/tag/v1.0",
+    "frames_note": "432 full-res 16-bit PNG frames (04_render/shot_01..03) are archived as split ZIP volumes in the GitHub Release assets and attached to the ClawHunt workroom; they are byte-identical to 04_render in a local unpack and can also be regenerated with 01_project/scripts/render_frames.py."
+  },
+  "revisions": [
+    {
+      "version": "1.0",
+      "date": "2026-12-27",
+      "status": "final delivery",
+      "notes": "First complete delivery: 18.0s 1080p24 film, 432 16-bit PNG frames, editable coffee_ad.blend + VSE edit.blend, original soundtrack, previews, rights package, verification reports."
+    }
+  ],
+  "files": [
+    {
+      "path": "01_project/coffee_ad.blend",
+      "bytes": 10746534,
+      "sha256": "1269f9420b32ded287e0092f61cbe14fdf420f2a1f2ee90de6596b6b94980ac0",
+      "role": "editable source project (Blender 5.3.1)"
+    },
+    {
+      "path": "07_output/coffee_ad_1080p24.mp4",
+      "bytes": 9880842,
+      "sha256": "7c0c70360903645410002f14ea97e120da4d8a08382db0418fdf3bca561b3b43",
+      "role": "final film 18.0s 1920x1080 24fps H.264/AAC"
+    },
+    {
+      "path": "05_edit/edit.blend",
+      "bytes": 97987,
+      "sha256": "86a1505127cffd1048594c91f9a82fc32d1a5e8ce121992b73511cd56aa0aa8b",
+      "role": "Blender VSE edit project"
+    },
+    {
+      "path": "06_audio/mornroast_coffee_ad_audio.wav",
+      "bytes": 3456044,
+      "sha256": "f6f2bb73d1ca670e0fc4e0563b77f07d69e05a82907f41ca99e0c76ad6a28ce3",
+      "role": "original synthesized soundtrack 48k stereo 18.000s"
+    },
+    {
+      "path": "01_project/scripts/build.py",
+      "bytes": 6045,
+      "sha256": "afce064c4a80e39b57a7d7ca06f081d9d672fab8780289b3d95e5137079c2975",
+      "role": "full rebuild entry"
+    },
+    {
+      "path": "01_project/scripts/render_frames.py",
+      "bytes": 3363,
+      "sha256": "ee1bbb5e72b619610f265117cfc4c4a1f61afe320eaf1dc5726939690dc65a74",
+      "role": "frame renderer (resumable)"
+    },
+    {
+      "path": "05_edit/make_edit.py",
+      "bytes": 2824,
+      "sha256": "8f3645df4118d11d958ef6f93d13c3c09fdd9871a991e739f96b0de22da12749",
+      "role": "VSE edit builder"
+    },
+    {
+      "path": "05_edit/encode_edit.py",
+      "bytes": 1438,
+      "sha256": "9226ebae6c2c53cac609b82324946b7967ba1c19b1c61eff53c1a6ec0b8e8ae5",
+      "role": "VSE encoder"
+    },
+    {
+      "path": "06_audio/make_audio.py",
+      "bytes": 16328,
+      "sha256": "e6ac5e316c3751c91b0c5a1635f55446e2ec16d11398b76cc6092fdded548117",
+      "role": "soundtrack synthesizer"
+    },
+    {
+      "path": "README.md",
+      "bytes": 10034,
+      "sha256": "b44593a13900e86fc4bcd16ee37b5871150ffd77d208d6642144d2681fde32db",
+      "role": "delivery guide"
+    },
+    {
+      "path": "shotlist.csv",
+      "bytes": 1878,
+      "sha256": "d3eebda9d1a513a13d262bb6dc0b18dbd7229ed4dd91201751c9e46d955a70c4",
+      "role": "shot list"
+    },
+    {
+      "path": "02_assets/fonts/NotoSerifSC-SemiBold.otf",
+      "bytes": 11771476,
+      "sha256": "517d9736136b3b4e9aea742a7e1acda1922aea91a4425bd8db79281934055bf5",
+      "role": "third-party font (SIL OFL 1.1)"
+    },
+    {
+      "path": "02_assets/fonts/OFL.txt",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "role": "font license text"
+    },
+    {
+      "path": "rights/CREATOR_AND_RIGHTS.md",
+      "bytes": 4580,
+      "sha256": "19fbd0e0a57dff8f122808d0349bc3347fe3c62329f79c937099145b64281c4a",
+      "role": "rights declaration"
+    },
+    {
+      "path": "rights/THIRD_PARTY_BOM.csv",
+      "bytes": 3289,
+      "sha256": "84032f0a3c7d278c0fed8bc721e24daf457c35c0949bad2301613bbb69351d2c",
+      "role": "third-party bill of materials"
+    },
+    {
+      "path": "rights/LICENSE_EVIDENCE.md",
+      "bytes": 2452,
+      "sha256": "7c8c3f92e938c60c78fcb91ced81542939931cfe6822ec46b692ad626ce11222",
+      "role": "license evidence"
+    },
+    {
+      "path": "rights/ATTACHMENT_RIGHTS_CONTRACT.md",
+      "bytes": 3663,
+      "sha256": "125b88dfbf4b037f4766f78fa2c5f7143250c7cc877ba308bb9db24974f5e09c",
+      "role": "attachment rights contract"
+    },
+    {
+      "path": "08_preview/CLIENT_CHECKLIST.md",
+      "bytes": 3587,
+      "sha256": "ea7196260c3949e866b13248a79a6e9a5be4bd2465f1f910f3c1d779d9868fec",
+      "role": "client check checklist"
+    },
+    {
+      "path": "verify/verify_blend.py",
+      "bytes": 8038,
+      "sha256": "325355f73eca44abdfd8608ca9ee6264628b592004d17d7c18734a5c6d50fabb",
+      "role": "verifier: blend spec"
+    },
+    {
+      "path": "verify/verify_fx.py",
+      "bytes": 4085,
+      "sha256": "0cd81c65c09cb9497e5158b12911322a0671183cce1acc55b33732b22adda5e4",
+      "role": "verifier: FX numeric"
+    },
+    {
+      "path": "verify/verify_edit.py",
+      "bytes": 4400,
+      "sha256": "c2a555d89e386424b6b83d9e205b59f476b47701665f69192cfee12cb9563cc7",
+      "role": "verifier: edit.blend"
+    },
+    {
+      "path": "verify/verify_video.sh",
+      "bytes": 2460,
+      "sha256": "ca45d9b5fdc789a03de8a143e3e9a28e1d5e2d0adef7a2b76f6ea08282b9a0eb",
+      "role": "verifier: video ffprobe"
+    },
+    {
+      "path": "verify/compare_frames.py",
+      "bytes": 5656,
+      "sha256": "fcb271977a5908335312f77edf019cc716a51709a0951bfd6e3b2401811b6747",
+      "role": "preview + contact sheet + same-frame compare"
+    },
+    {
+      "path": "verify/make_previews_from_mp4.py",
+      "bytes": 6077,
+      "sha256": "d51600f359aac2711616c2381b719949a09fdb63231631d3fdc7c486ba77af68",
+      "role": "preview builder from final MP4 (ffmpeg + Pillow)"
+    },
+    {
+      "path": "verify/check_tree.py",
+      "bytes": 4163,
+      "sha256": "b82cb0b02e9215f33e41e0e113c754b9695b0485bafb8c6bccd17afb4f7e57da",
+      "role": "tree + hash manifest checker"
+    },
+    {
+      "path": "verify/run_all.sh",
+      "bytes": 1327,
+      "sha256": "5c7e0025177ae684addcdc161bced654e05a7988932a7a62528a159d79725c69",
+      "role": "one-shot verifier runner"
+    },
+    {
+      "path": "verify/verify_report.txt",
+      "bytes": 2824,
+      "sha256": "383cf3abded5257805862ba00f2cf5cc1700191e0a20c42562eb74549af32e11",
+      "role": "report: blend spec"
+    },
+    {
+      "path": "verify/fx_report.txt",
+      "bytes": 1412,
+      "sha256": "97ba1cefae9a754867af8f9fddbedd43ca140409b46884eb63b70c896bc7a37e",
+      "role": "report: FX numeric"
+    },
+    {
+      "path": "verify/edit_report.txt",
+      "bytes": 1637,
+      "sha256": "0cd67e9ef59addb8623b88386a551f37eb512a2e6c28005f98cb8e4c815725e2",
+      "role": "report: edit.blend"
+    },
+    {
+      "path": "verify/ffprobe.txt",
+      "bytes": 3919,
+      "sha256": "de2e071a0aac71928dbe3a2b70ce39222771e7b13fe4ed2588fc8e14d4f8bdba",
+      "role": "report: raw ffprobe"
+    },
+    {
+      "path": "verify/video_report.txt",
+      "bytes": 574,
+      "sha256": "e45924b42414cdcb08998da1781f3a1a832558d270561ab167cbbf3fee3c177b",
+      "role": "report: video assertions"
+    },
+    {
+      "path": "verify/check_tree.txt",
+      "bytes": 55221,
+      "sha256": "d6002a27843bd0490c9408cc7c49368341471e70ef32827ea584178affd44e13",
+      "role": "report: all-file SHA-256 inventory"
+    }
+  ]
+}

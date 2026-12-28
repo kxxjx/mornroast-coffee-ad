@@ -1,0 +1,17 @@
+=== verify_edit.py :: 05_edit/edit.blend ===
+file: C:\Users\16049\Doubao\chats\2026-12-26\new-chat-9\咖啡机广告_BA034\05_edit\edit.blend
+[PASS] scene fps 24, range 1..432, 1920x1080 :: 24fps 1-432 1920x1080
+[PASS] view transform Standard (display-referred PNG passthrough, no double AgX) :: Standard
+[PASS] 4 strips in VSE (3 image sequences + 1 sound) :: S01_Opening[IMAGE] ch1 1-121, S02_Extraction[IMAGE] ch2 121-289, S03_Afterglow_EndCard[IMAGE] ch3 289-433, AUDIO_Original_48k_Stereo[SOUND] ch4 1-433
+  strip S01_Opening: found=True
+[PASS] S01_Opening: 120 image elements, frames 1-121, relative path, first/last exist :: elements=120 range=1-121 dir=//..\04_render\shot_01\ first_ok=True last_ok=True
+  strip S02_Extraction: found=True
+[PASS] S02_Extraction: 168 image elements, frames 121-289, relative path, first/last exist :: elements=168 range=121-289 dir=//..\04_render\shot_02\ first_ok=True last_ok=True
+  strip S03_Afterglow_EndCard: found=True
+[PASS] S03_Afterglow_EndCard: 144 image elements, frames 289-433, relative path, first/last exist :: elements=144 range=289-433 dir=//..\04_render\shot_03\ first_ok=True last_ok=True
+[PASS] sound strip AUDIO_Original_48k_Stereo frames 1-433, packed=false, relative path exists :: path=//..\06_audio\mornroast_coffee_ad_audio.wav range=1-433
+[PASS] output FFmpeg MPEG4 / H264 / HIGH / preset GOOD :: VIDEO/MPEG4/H264/HIGH
+[PASS] audio AAC 320k 48k stereo :: AAC/320k/48000/STEREO
+[PASS] output path //../07_output/coffee_ad_1080p24.mp4 :: //..\07_output\coffee_ad_1080p24.mp4
+[PASS] no missing files in edit.blend :: paths=434
+SUMMARY: 11 passed, 0 failed

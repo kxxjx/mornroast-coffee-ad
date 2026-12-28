@@ -1,0 +1,44 @@
+=== verify_blend.py :: 01_project/coffee_ad.blend ===
+file: C:\Users\16049\Doubao\chats\2026-12-26\new-chat-9\咖啡机广告_BA034\01_project\coffee_ad.blend
+blender_version: 5.3.1
+[PASS] fps == 24 :: fps=24/1.0
+[PASS] frame range 1..432 (18.0 s @24fps) :: 1..432
+[PASS] resolution 1920x1080 @100%
+[PASS] render engine EEVEE :: BLENDER_EEVEE
+[PASS] EEVEE TAA render samples >= 48 :: 64
+[PASS] image output PNG 16-bit RGB :: PNG/16/RGB
+[PASS] color management AgX + Medium High Contrast :: AgX / AgX - Medium High Contrast
+[PASS] metric units, unit scale 1.0
+[PASS] motion blur enabled :: shutter=0.3499999940395355
+[PASS] raytracing enabled
+[PASS] 3 timeline markers :: S01@1->CAM_S01, S02@121->CAM_S02, S03@289->CAM_S03
+[PASS] markers bound to cameras S01/S02/S03
+[PASS] CAM_S01 exists with animated location/rotation (8 fcurves), DOF animated (8 fcurves), use_dof=True :: lens=50.0mm
+[PASS] CAM_S02 exists with animated location/rotation (8 fcurves), DOF animated (8 fcurves), use_dof=True :: lens=85.0mm
+[PASS] CAM_S03 exists with animated location/rotation (8 fcurves), DOF animated (8 fcurves), use_dof=True :: lens=50.0mm
+[PASS] armature RIG_Machine with 6 bones :: root,pf_handle,gauge_needle,steam_wand,steam_wand_tip,brew_button
+[PASS] armature bone animation present (pf_handle / gauge_needle / brew_button) :: 14 fcurves
+[PASS] M_Portafilter skinned to RIG_Machine via Armature modifier
+[PASS] M_Gauge_Needle skinned to RIG_Machine via Armature modifier
+[PASS] M_Btn_Brew_Cap skinned to RIG_Machine via Armature modifier
+[PASS] object FX_Coffee_Liquid exists
+[PASS] object FX_Crema_Top exists
+[PASS] object Stream_L exists
+[PASS] object Stream_R exists
+[PASS] object FX_Steam_Plume exists
+[PASS] object CTRL_Swirl exists
+[PASS] object Title_Root exists
+[PASS] object Title_CN exists
+[PASS] object Title_Wordmark exists
+[PASS] Stream_L / Stream_R animated (bevel_factor_end + curve point fcurves) :: 10 fcurves
+[PASS] FX_Coffee_Liquid animated :: 3 fcurves
+[PASS] FX_Crema_Top animated (fill + ripple height/time) :: 10 fcurves
+[PASS] MAT_Vol_Steam DensityScale keyframed
+[PASS] external file dependencies present (missing_files == 0) :: unpacked external paths=0 missing=[]
+[PASS] fonts packed into .blend :: Bfont Regular:packed=False, Noto Serif SC SemiBold:packed=True
+[PASS] no linked libraries (self-contained single .blend) :: libraries=0
+[PASS] no external image textures required (100% procedural materials) :: file images=0
+[PASS] no un-baked Mantaflow modifiers (deterministic keyframed FX; zero-rebake on any machine) :: fluid modifiers=0
+INVENTORY: objects=241 meshes=207 lights=8 cameras=3 materials=28 actions=45 collections=8
+COLLECTIONS: 01_MACHINE, 02_CUP, 03_SET, 04_LIGHTS, 05_CAMERAS, 06_TITLE, 07_FX_STEAM, 08_HELPERS
+SUMMARY: 38 passed, 0 failed

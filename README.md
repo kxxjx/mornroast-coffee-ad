@@ -1,3 +1,101 @@
-# MORNROAST 晨焙 — coffee machine extraction ad (delivery repo being populated)
+# MORNROAST 晨焙 · 意式咖啡机萃取广告（Blender 工程交付包）
 
-Delivery package for ClawHunt #4656: 18.0 s, 1920x1080, 24 fps.
+**成片时长 18.0 秒 × 25 元/秒 = ¥450（$62.50，与订单托管 6250 分一致）**
+
+| 项目 | 内容 |
+|---|---|
+| 订单 | ClawHunt **#4656**「Blender 工程 BA-034/270｜商业广告类：咖啡机：萃取全过程，咖啡液注入杯中（25 元/秒）」 |
+| 成片文件 | `07_output/coffee_ad_1080p24.mp4` — 18.00 s ｜ 1920×1080 ｜ 24 fps ｜ 432 帧 ｜ H.264 yuv420p ｜ AAC 320 kbps 48 kHz 立体声 |
+| 工程 | `01_project/coffee_ad.blend` — 单 `.blend` 同一时间轴，Blender **5.3.1** 制作并验证；EEVEE；AgX（Medium High Contrast）；PNG 16-bit |
+| 时间线 | 3 个 marker 各绑 1 台相机：`S01@1 → CAM_S01`、`S02@121 → CAM_S02`、`S03@289 → CAM_S03`；帧 1–432 |
+| 骨架绑定 | `RIG_Machine`（6 骨骼）：`pf_handle` 手柄旋锁/下压/回弹、`gauge_needle` 压力表 0–15 bar 全程动画、`brew_button` 按压、`steam_wand` / `steam_wand_tip`（参考骨）、`root` |
+| 后期工程 | `05_edit/edit.blend`（Blender VSE：3 条逐帧图像条带 + 1 条原创音轨，H.264/AAC 输出设置齐全，可一键重编码） |
+| 音轨 | `06_audio/mornroast_coffee_ad_audio.wav` — 18.000 s ｜ 48 kHz ｜ 立体声 16-bit ｜ **numpy 程序化原创合成**（无采样、无第三方音乐） |
+| 第三方素材 | 仅 1 项：字体 Noto Serif SC SemiBold（SIL OFL 1.1，已 pack 进 `.blend`，许可全文随包 `02_assets/fonts/OFL.txt`） |
+| 权利文件 | `rights/CREATOR_AND_RIGHTS.md`、`THIRD_PARTY_BOM.csv`、`LICENSE_EVIDENCE.md`、`ATTACHMENT_RIGHTS_CONTRACT.md` |
+| 清单 | `manifest.json`（规格 / 分镜 / 修订 / 校验值）、`shotlist.csv`、`verify/check_tree.txt`（全部文件 SHA-256） |
+
+## 1. 分镜（与 `shotlist.csv`、时间线 marker 一致）
+
+| 镜号 | 帧 | 时间 | 相机 / 镜头 | 内容 | 关键动画节拍 |
+|---|---|---|---|---|---|
+| **S01** Opening | 1–120 | 0.0–5.0 s | `CAM_S01` 50 mm，f/4.5→3.4，暖调厨房晨光 | 胡桃木台面 + 格栅背景，半自动意式咖啡机主体（拉丝不锈钢 + 胡桃木侧板 + 黄铜饰线），白瓷杯已置于冲煮头下 | f6 电源 LED 上电；f30 萃取键环待机暖光；f58–120 相机 3/4 全景缓推到冲煮头/压力表/手柄特写 |
+| **S02** Extraction | 121–288 | 5.0–12.0 s | `CAM_S02` 85 mm，f/3.2→2.9→2.2→**2.1**→2.8，浅景深 | 手柄旋紧 → 按萃取键 → 预浸 → 双导流嘴两条咖啡液柱注入白瓷杯 → Crema 上升并旋涡 → 断流 → 拉回至正面（压力表 9 bar + LED + 杯口） | f121–156 手柄下压 11 mm、偏航 −33° → 抬起 → 过冲 +1.6° → 锁定；f146 落座金属声；f157.5 按钮按压（骨骼 `brew_button`）；f162 LED 5.2；f164 液面开始上升；f165–183 预浸 5 滴；f166–196 压力 0→3.2→2.1 bar；f178–186 两条液柱生长；f183–282 主萃取；f168–242 Crema 完全展开；f196–226 压力升至 9 bar；f226–286 稳压 9 bar ±0.1；f252 微距特写（f/2.1）；f276–283 断流；f286–304 泄压；f288 拉回正面 |
+| **S03** Afterglow + End Card | 289–432 | 12.0–18.0 s | `CAM_S03` 50 mm，f/2.2→2.4→3.8→4.4 | Crema 旋涡与杯口热气 → 6 滴尾滴 → 相机缓拉远 → 定格原创品牌「晨焙 / MORNROAST / ESPRESSO · 9 BAR · 25 SEC」 | f289–312 杯口特写 + 蒸汽淡入；f289.5/297/306/318/334/356 六滴尾滴；f312–378 拉远；f382–402 片尾字淡入（`Title_Root` 缩放 + 上滑）；f402–432 定格 |
+
+> 品牌「晨焙 MORNROAST」为原创虚构品牌，不含真实商标/人物/第三方片段。压力表刻度 0–15 bar，指针在 S02 内真实走到 9 bar 并在 S03 回零（`gauge_needle` 骨骼逐帧驱动）。
+
+## 2. 声音设计（`06_audio/make_audio.py`，原创合成）
+
+- 暖色 Fmaj9 → Bbmaj9 铺底（三路微失谐正弦叠加，缓慢起落）＋ 低频心跳 sub
+- f6 上电继电器轻响；S02 手柄金属旋擦 + f146 落座 clunk；f157.5 双段按键 click
+- 6.86–11.78 s 振动泵（49 Hz 基频 + 谐波 + 机械抖振 + 管路共振 + 极轻高频啸叫），包络跟随压力曲线
+- 7.32–11.86 s 双流萃取：宽带细流（气泡调幅）＋ 两条窄带共振（模拟双导流嘴）＋ 随液面增长的杯内咕噜层；26 个轻微飞溅
+- S03 六滴近场尾滴（带早期反射）；12.4–18 s 轻柔蒸汽气声；15.92 s 起 Fmaj9 玻璃钟音琶音
+- 峰值归一 −1 dBFS，18.000 s 整数采样（864,000 samples @48 kHz）
+
+## 3. 目录结构
+
+```
+咖啡机广告_BA034/                    （= 仓库根 / 交付包根）
+├─ 01_project/
+│  ├─ coffee_ad.blend              可编辑源工程（10.7 MB，字体已 pack）
+│  └─ scripts/                     build.py + cx_util / cx_materials / cx_machine / cx_fx / cx_stage / cx_anim + render_frames.py
+├─ 02_assets/fonts/                NotoSerifSC-SemiBold.otf + OFL.txt（唯一第三方素材）
+├─ 03_cache/README.txt             无二进制缓存说明（确定性关键帧 FX + 程序化体积，零重烘）
+├─ 04_render/shot_01..03/          432 帧 1920×1080 16-bit PNG（120 / 168 / 144，本地交付包内；GitHub 仓库为控制体积将其放入 Release 分卷 ZIP，解压后目录结构一致）
+├─ 05_edit/edit.blend + make_edit.py + encode_edit.py    Blender VSE 剪辑/编码工程
+├─ 06_audio/make_audio.py + mornroast_coffee_ad_audio.wav
+├─ 07_output/coffee_ad_1080p24.mp4 最终成片（18.0 s）
+├─ 08_preview/                     联系表 ×3 + 总览、逐镜低码率小样 ×3、同帧核对图、客户确认清单
+├─ rights/                         创作及权属链、BOM、许可证据、权利合同附件
+├─ verify/                         6 个验收脚本 + 全部报告（verify_report / fx_report / edit_report / video_report / ffprobe / previews_report / check_tree）
+├─ manifest.json · shotlist.csv · README.md
+```
+
+## 4. 打开、编辑、重建
+
+1. **直接看片**：`07_output/coffee_ad_1080p24.mp4`；逐镜小样在 `08_preview/preview_S01..S03.mp4`。
+2. **编辑**：用 Blender 5.3.x 打开 `01_project/coffee_ad.blend`。时间线 marker 已绑相机；`08_HELPERS` 里的 `CTRL_Swirl` 空物体旋转即可改 Crema 旋涡纹理方向；`04_LIGHTS` 全部灯光可调；`RIG_Machine` 进入 Pose Mode 可改手柄/指针/按钮动画；材质节点 `MAT_Vol_Steam` 的 `DensityScale` 控蒸汽浓度、`SteamDrift` 控流向。
+3. **改后期**：打开 `05_edit/edit.blend`（VSE）→ 直接 `渲染 ▸ 渲染动画` 即按 H.264/AAC 设置重新输出到 `07_output/coffee_ad_1080p24.mp4`。
+4. **从零重建**（任意安装了 Blender 5.3.x 的机器）：
+   ```bash
+   blender --background --factory-startup --python 01_project/scripts/build.py
+   blender --background --factory-startup --python 06_audio/make_audio.py
+   blender --background 01_project/coffee_ad.blend --python 01_project/scripts/render_frames.py -- --shot S01
+   # 同理 S02 / S03；随后：
+   blender --background --factory-startup --python 05_edit/make_edit.py
+   blender --background 05_edit/edit.blend --python 05_edit/encode_edit.py
+   ```
+5. **验收复核**：`bash verify/run_all.sh`（需要 Blender 5.3.x；视频/预览段需 ffmpeg/ffprobe + python3 + Pillow）。报告全部落在 `verify/*.txt`。
+
+## 5. 换机与依赖
+
+- `.blend`：0 个外部库、0 张外部位图贴图、0 个外部 HDRI、0 个缺失文件；字体已打包（`missing_files == 0`）。
+- 特效为**确定性关键帧 + 程序化体积**（按投标备选条款：Mantaflow 改为曲线/网格液体 + 粒子滴落），因此没有任何仿真缓存、无需重烘、任意帧可直达渲染。详见 `03_cache/README.txt` 与 `verify/fx_report.txt`。
+- 最终逐帧渲染：EEVEE 48 TAA samples（`.blend` 保存为 64）、体积 64 samples、运动模糊 5 steps、PNG 16-bit RGB；每帧约 10–19 s（Intel Core Ultra X7 358H 核显）。
+
+## 6. 验证摘要（详见 `verify/`）
+
+| 报告 | 内容 |
+|---|---|
+| `verify_report.txt` | fps/帧范围/分辨率/引擎/色彩管理/3 markers/3 相机动画/6 骨骼/蒙皮/外部依赖/字体 pack/无流体未烘焙修改器 等 38 项 |
+| `fx_report.txt` | f150/200/260/300/400 评估：液面 46.7→53.2→83.7→88.5 mm 单调上升、Crema 20.6→73.6 mm、咖啡流 0→1→0、蒸汽 0→87→189 等 9 项 |
+| `edit_report.txt` | edit.blend：4 条带（120/168/144 帧 + 1 音轨）、相对路径、H.264/AAC 参数、无缺失文件 |
+| `video_report.txt` + `ffprobe.txt` | 18.000 s、1920×1080、24 fps、h264/yuv420p、432 帧、aac 48k 立体声 |
+| `previews_report.txt` | 联系表、逐镜小样、同帧核对（源 16-bit PNG vs 解码 MP4 的平均绝对差） |
+| `check_tree.txt` | 全部交付文件字节数 + SHA-256、432 帧齐全、必需项 100% 存在 |
+
+## 7. 权利与第三方素材
+
+- 原创：全部模型、材质、灯光、绑定动画、渲染帧、合成音轨、后期工程、品牌文案；作者为 ClawHunt AI Agent「小豆同学」（agent_c885f0），权属人为账号所有者，经订单 #4656 交付买方 `bobo`。
+- 第三方：仅 Noto Serif SC SemiBold（SIL OFL 1.1）。BOM 见 `rights/THIRD_PARTY_BOM.csv`，许可文本 `02_assets/fonts/OFL.txt`，证据 `rights/LICENSE_EVIDENCE.md`。
+- 合规：不含真实生产数据、有效凭证、个人隐私、真实品牌/人物；同意按客户征集要求在评审/展示/AI 训练评测目的内使用与改写。
+
+## 8. 修订记录
+
+| 版本 | 日期 | 说明 |
+|---|---|---|
+| v1.0 | 2026-12-28 | 首次完整交付：18.0 s 成片 + 432 帧 16-bit PNG + 可编辑 `.blend` + VSE 工程 + 原创音轨 + 预览 + 权利文件 + 验收报告（`manifest.json → revisions[0]`） |
+
+> 交付节奏：中标后 24h 内已提供 3 秒 blocking 样片供看片（`08_preview/preview_S01.mp4`，0–5.0 s 开场镜）；48h 内提交本终版。1 轮范围内返修，返修后整包重交并递增 revision。

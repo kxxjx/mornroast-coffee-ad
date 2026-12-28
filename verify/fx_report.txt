@@ -1,0 +1,16 @@
+=== verify_fx.py :: deterministic FX at key frames (no bake required) ===
+frame 150: liquid top_z= 46.65 mm (bottom 45.80)  crema width=  0.0 mm top_z= 46.85 mm  stream_end=0.00  steam_density=0.0
+frame 200: liquid top_z= 53.25 mm (bottom 45.80)  crema width= 20.6 mm top_z= 54.34 mm  stream_end=1.00  steam_density=0.0
+frame 260: liquid top_z= 83.68 mm (bottom 45.80)  crema width= 70.5 mm top_z= 84.73 mm  stream_end=1.00  steam_density=0.0
+frame 300: liquid top_z= 88.50 mm (bottom 45.80)  crema width= 73.6 mm top_z= 89.55 mm  stream_end=0.00  steam_density=87.0
+frame 400: liquid top_z= 88.50 mm (bottom 45.80)  crema width= 73.6 mm top_z= 89.55 mm  stream_end=0.00  steam_density=189.1
+[PASS] f200: coffee liquid mesh exists inside cup (no re-bake) :: top_z=53.2 mm
+[PASS] f260: coffee liquid mesh exists inside cup (no re-bake) :: top_z=83.7 mm
+[PASS] liquid rises monotonically 150 -> 200 -> 260 -> 300 :: 46.7 < 53.2 < 83.7 < 88.5 mm
+[PASS] f260: liquid top stays below cup rim (0.1016 m) and below crema
+[PASS] crema surface grows from f200 to f300 :: width f200=20.6 mm, f300=73.6 mm
+[PASS] streams closed at f150 (before brew) and open at f260 :: bevel_factor_end 0.00 -> 1.00
+[PASS] steam density 0 at f150/f200 and active by f300/f400 :: 0.0 / 0.0 / 87.0 / 189.1
+[PASS] stream tube geometry exists on both spouts
+[PASS] zero fluid/bake modifiers in file
+SUMMARY: 9 passed, 0 failed
