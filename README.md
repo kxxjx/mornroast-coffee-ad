@@ -49,7 +49,7 @@
 ├─ 07_output/coffee_ad_1080p24.mp4 最终成片（18.0 s）
 ├─ 08_preview/                     联系表 ×3 + 总览、逐镜低码率小样 ×3、同帧核对图、客户确认清单、blocking_3s.mp4 + BLOCKING_NOTES.md（24h blocking 样片）、source_check/（f60/f220/f400 16-bit PNG 源帧，供仓库内复核）
 ├─ rights/                         创作及权属链、BOM、许可证据、权利合同附件
-├─ verify/                         验收脚本 + 全部报告（verify_report / fx_report / bake_report / edit_report / video_report / ffprobe / previews_report / check_tree）
+├─ verify/                         验收脚本 + 报告（verify_report / fx_report / bake_report / edit_report / video_report / ffprobe / check_tree；previews_report.txt 在 08_preview/）
 ├─ manifest.json · shotlist.csv · README.md
 ```
 
