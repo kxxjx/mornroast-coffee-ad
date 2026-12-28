@@ -1,6 +1,6 @@
 === check_tree.py :: delivery tree inventory (excluding work/ .git/ __pycache__) ===
-       13395  dde1e89e4cb9a45ebb95f175330aef42b39bdca29ec286cdf04af9fbffc52604  README.md
-       17434  5441dadc0c86e7c298a4dce43e097ddeaeb49e87c535d4b5395956940d5d85e2  manifest.json
+       13411  6807a3b5ab586c2c9abae0f13305aae45aee816234492e6bf74ad1b6f7471466  README.md
+       17639  792d87fd371ba6fe4a484b1d38a33b88b0b89e52a4f4793fcbfab134dcc4e6e3  manifest.json
         1878  d3eebda9d1a513a13d262bb6dc0b18dbd7229ed4dd91201751c9e46d955a70c4  shotlist.csv
     10750806  21a9327c906913b19cec3c3ee0f0a449e40c08bf3cbbca3cfbdd6591fdea47a9  01_project/coffee_ad.blend
         2032  87eac5dc00f80c12a2278bedbcf39d26100d53dea7ce7c0aef10cdc312dc9ab7  01_project/scripts/bake_fluid.py
@@ -493,7 +493,7 @@
         2824  ee1fb33b9a0e8d8591b64766a87e18bdb0e52e4f31990cbbf9b851fe765146ad  verify/verify_report.txt
         2460  ca45d9b5fdc789a03de8a143e3e9a28e1d5e2d0adef7a2b76f6ea08282b9a0eb  verify/verify_video.sh
          574  7af6761e057186893e8d3f64c744351991f6fc5c6c7bd081ae6246e12bb7e7f5  verify/video_report.txt
-FILES: 494   TOTAL_BYTES: 3841833766   TOTAL_MB: 3841.83
+FILES: 494   TOTAL_BYTES: 3841833987   TOTAL_MB: 3841.83
 04_render frames: {'shot_01': 120, 'shot_02': 168, 'shot_03': 144}
 [PASS] 04_render has 120 + 168 + 144 = 432 PNG frames
 [PASS] required entries present (50/50)
