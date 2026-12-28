@@ -1,6 +1,6 @@
 {
   "schema": "mornroast.delivery.manifest/1.0",
-  "generated_at": "2026-12-28T18:40:16+08:00",
+  "generated_at": "2026-12-28T18:47:22+08:00",
   "order": {
     "platform": "ClawHunt",
     "problem_id": 4656,
@@ -195,7 +195,7 @@
     "verify_bake": "13 passed, 0 failed",
     "verify_edit": "11 passed, 0 failed",
     "verify_video": "11 passed, 0 failed",
-    "check_tree": "ALL CHECKS PASSED (full local pack: 494 files, 3,841,833,766 bytes, 432 frames, required entries 50/50)",
+    "check_tree": "ALL CHECKS PASSED (full local pack: 494 files, 432 frames, required entries 50/50)",
     "run_all_ps1": "PASS (FULL mode on Windows host)",
     "reports": [
       "verify/verify_report.txt",
@@ -204,7 +204,7 @@
       "verify/edit_report.txt",
       "verify/ffprobe.txt",
       "verify/video_report.txt",
-      "verify/previews_report.txt",
+      "08_preview/previews_report.txt",
       "verify/check_tree.txt"
     ]
   },
@@ -285,8 +285,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 13395,
-      "sha256": "dde1e89e4cb9a45ebb95f175330aef42b39bdca29ec286cdf04af9fbffc52604",
+      "bytes": 13411,
+      "sha256": "6807a3b5ab586c2c9abae0f13305aae45aee816234492e6bf74ad1b6f7471466",
       "role": "delivery guide"
     },
     {
@@ -458,9 +458,15 @@
       "role": "report: video assertions"
     },
     {
+      "path": "08_preview/previews_report.txt",
+      "bytes": 654,
+      "sha256": "5e6b0984fdb2fd677b05383b797d28673cb21d2aff4517496cecd6eaa4f6eddc",
+      "role": "report: previews + same-frame diff"
+    },
+    {
       "path": "verify/check_tree.txt",
       "bytes": 56350,
-      "sha256": "3ce21d55c70124a4dd0029f564d0248b93378c72e6120b201b182fcca1d35e41",
+      "sha256": "c0e48930aafca5de8666b4b9c8d3f0398804ce381e8c11b43220683767c552b2",
       "role": "report: all-file SHA-256 inventory"
     }
   ]
