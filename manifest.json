@@ -1,6 +1,6 @@
 {
   "schema": "mornroast.delivery.manifest/1.0",
-  "generated_at": "2026-12-28T19:32:25+08:00",
+  "generated_at": "2026-12-28T19:52:52+08:00",
   "order": {
     "platform": "ClawHunt",
     "problem_id": 4656,
@@ -210,7 +210,7 @@
   },
   "delivery_links": {
     "github_repo": "https://github.com/kxxjx/mornroast-coffee-ad",
-    "commit": "pending",
+    "commit": "db66572775d97ab491dca29ec82bd17a7d3eba7b",
     "release_assets": "https://github.com/kxxjx/mornroast-coffee-ad/releases/tag/v1.0",
     "frames_note": "432 full-res 16-bit PNG frames (04_render/shot_01..03) are archived as split ZIP volumes in the GitHub Release assets and attached to the ClawHunt workroom; they are byte-identical to 04_render in a local unpack and can also be regenerated with 01_project/scripts/render_frames.py."
   },
@@ -472,7 +472,7 @@
     {
       "path": "verify/check_tree.txt",
       "bytes": 56350,
-      "sha256": "bf87fa833c2b6d3ef015db6396811fae3ea651de2a532f8b82eb1c8e9bcaefd1",
+      "sha256": "bda76dcf873f1dc0d7255aab74557df2a1be364562749f676671df7d4d9ed6bd",
       "role": "report: all-file SHA-256 inventory"
     }
   ]
