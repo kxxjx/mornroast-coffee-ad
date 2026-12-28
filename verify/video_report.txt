@@ -6,7 +6,7 @@
 [PASS] frame rate 24/1 :: 24/1 / 24/1
 [PASS] pixel format yuv420p :: yuv420p
 [PASS] frame count == 432 :: 432 frames
-[PASS] video bitrate reasonable (>4 Mbps) :: 4.47 Mb/s total
+[PASS] video bitrate reasonable (>4 Mbps) :: 4.46 Mb/s total
 [PASS] audio codec aac :: aac
 [PASS] audio 48000 Hz stereo :: 48000 Hz / 2 ch
 [PASS] audio track length ~18 s :: 18.005000

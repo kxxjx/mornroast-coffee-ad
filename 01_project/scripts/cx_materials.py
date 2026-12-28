@@ -410,23 +410,20 @@ def mat_softbox(name, color, strength):
 
 
 def mat_volume_steam():
-    """Procedural steam plume: drifting noise inside a cone volume, radial + height masks, master DensityScale."""
+    """v1.3 — physically-motivated wispy steam: domain-warped snake plume, two drifting noise layers
+    (macro billows + fine fibres), height-driven erosion so the column breaks up into dissolving tendrils
+    high above the cup instead of ending as a solid cone; master DensityScale stays keyframed."""
     m, nt, out = _new("MAT_Vol_Steam")
     pv = nt.nodes.new("ShaderNodeVolumePrincipled")
-    pv.location = (420, 0)
-    pv.inputs["Color"].default_value = (1.0, 0.975, 0.935, 1)
-    pv.inputs["Anisotropy"].default_value = 0.30
-    # v1.1: a whisper of self-illumination so the steam reads as luminous back-lit vapour, not grey smoke
+    pv.location = (640, 0)
+    pv.inputs["Color"].default_value = (0.985, 0.965, 0.935, 1)
+    pv.inputs["Anisotropy"].default_value = 0.45
+    # a whisper of self-illumination so the steam reads as luminous back-lit vapour, not grey smoke
     try:
         pv.inputs["Emission Color"].default_value = (1.0, 0.94, 0.86, 1.0)
-        pv.inputs["Emission Strength"].default_value = 0.10
+        pv.inputs["Emission Strength"].default_value = 0.045
     except Exception:
         pass
-    tc = nt.nodes.new("ShaderNodeTexCoord")
-    tc.location = (-1250, 0)
-    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
-    sep.location = (-1050, 120)
-    nt.links.new(tc.outputs["Object"], sep.inputs[0])
 
     def math(op, loc, a=None, b=None, clampv=False):
         n = nt.nodes.new("ShaderNodeMath")
@@ -439,79 +436,153 @@ def mat_volume_steam():
             n.inputs[1].default_value = b
         return n
 
-    # radial distance r = sqrt(x^2 + y^2)
-    x2 = math("POWER", (-850, 260))
-    nt.links.new(sep.outputs["X"], x2.inputs[0])
+    def mapn(name, loc, scale, loc_z=(-1250, -560)):
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.name = name
+        mp.location = loc
+        mp.inputs["Scale"].default_value = scale
+        nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+        return mp
+
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    tc.location = (-1500, 0)
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    sep.location = (-1300, 220)
+    nt.links.new(tc.outputs["Object"], sep.inputs[0])
+
+    # ---- organic domain warp: noise vector displaces xy (and a touch of z) so the plume snakes & curls ----
+    wn = nt.nodes.new("ShaderNodeTexNoise")
+    wn.location = (-1280, -40)
+    wn.inputs["Scale"].default_value = 6.5
+    wn.inputs["Detail"].default_value = 3.5
+    wn.inputs["Roughness"].default_value = 0.55
+    wn.inputs["Distortion"].default_value = 0.8
+    nt.links.new(tc.outputs["Object"], wn.inputs["Vector"])
+    wsub = nt.nodes.new("ShaderNodeVectorMath")
+    wsub.operation = "SUBTRACT"
+    wsub.location = (-1080, -40)
+    nt.links.new(wn.outputs["Color"], wsub.inputs[0])
+    wsub.inputs[1].default_value = (0.5, 0.5, 0.5)
+    wmul = nt.nodes.new("ShaderNodeVectorMath")
+    wmul.operation = "MULTIPLY"
+    wmul.location = (-900, -40)
+    nt.links.new(wsub.outputs[0], wmul.inputs[0])
+    wmul.inputs[1].default_value = (0.100, 0.100, 0.025)
+    wadd = nt.nodes.new("ShaderNodeVectorMath")
+    wadd.operation = "ADD"
+    wadd.location = (-720, -40)
+    nt.links.new(tc.outputs["Object"], wadd.inputs[0])
+    nt.links.new(wmul.outputs[0], wadd.inputs[1])
+    sepp = nt.nodes.new("ShaderNodeSeparateXYZ")
+    sepp.location = (-540, -40)
+    nt.links.new(wadd.outputs[0], sepp.inputs[0])
+
+    # radial distance from the snaking centreline
+    x2 = math("POWER", (-360, 120))
+    nt.links.new(sepp.outputs["X"], x2.inputs[0])
     x2.inputs[1].default_value = 2.0
-    y2 = math("POWER", (-850, 120))
-    nt.links.new(sep.outputs["Y"], y2.inputs[0])
+    y2 = math("POWER", (-360, 0))
+    nt.links.new(sepp.outputs["Y"], y2.inputs[0])
     y2.inputs[1].default_value = 2.0
-    r2 = math("ADD", (-680, 200))
+    r2 = math("ADD", (-180, 60))
     nt.links.new(x2.outputs[0], r2.inputs[0])
     nt.links.new(y2.outputs[0], r2.inputs[1])
-    rr = math("SQRT", (-520, 200))
+    rr = math("SQRT", (-20, 60))
     nt.links.new(r2.outputs[0], rr.inputs[0])
 
-    # growing radius rmax(z) = 0.020 + 0.30 * z
-    rmax = math("MULTIPLY_ADD", (-680, -20))
-    rmax.operation = "MULTIPLY_ADD"
+    # growing radius rmax(z) = 0.014 + 0.27 * z
+    rmax = math("MULTIPLY_ADD", (-180, -100))
     nt.links.new(sep.outputs["Z"], rmax.inputs[0])
-    rmax.inputs[1].default_value = 0.30
-    rmax.inputs[2].default_value = 0.022
-    norm = math("DIVIDE", (-360, 200))
+    rmax.inputs[1].default_value = 0.32
+    rmax.inputs[2].default_value = 0.016
+    norm = math("DIVIDE", (160, 60))
     nt.links.new(rr.outputs[0], norm.inputs[0])
     nt.links.new(rmax.outputs[0], norm.inputs[1])
-    rad = math("SUBTRACT", (-200, 200), a=1.0)
-    nt.links.new(norm.outputs[0], rad.inputs[1])
-    rad.use_clamp = True
+    rad0 = math("SUBTRACT", (340, 60), a=1.0, clampv=True)
+    nt.links.new(norm.outputs[0], rad0.inputs[1])
+    rad = math("POWER", (520, 60))
+    nt.links.new(rad0.outputs[0], rad.inputs[0])
+    rad.inputs[1].default_value = 1.35
 
-    # height mask: 0 at rim, full by 2 cm, gentle falloff to 0 at top of cone (z=0.20)
+    # height envelope: 0 at rim, full by 1 cm, thinning, gone by 24 cm
     hz = nt.nodes.new("ShaderNodeValToRGB")
-    hz.location = (-680, -220)
+    hz.location = (-360, -300)
     hz.color_ramp.interpolation = "EASE"
-    e = hz.color_ramp.elements
-    e[0].position = 0.0
-    e[0].color = (0, 0, 0, 1)
-    e[1].position = 0.205
-    e[1].color = (0, 0, 0, 1)
-    em = e.new(0.032)
-    em.color = (1, 1, 1, 1)
-    e2 = e.new(0.130)
-    e2.color = (0.78, 0.78, 0.78, 1)
+    eh = hz.color_ramp.elements
+    eh[0].position = 0.0
+    eh[0].color = (0, 0, 0, 1)
+    eh[1].position = 0.240
+    eh[1].color = (0, 0, 0, 1)
+    e = eh.new(0.010); e.color = (1, 1, 1, 1)
+    e = eh.new(0.090); e.color = (0.92, 0.92, 0.92, 1)
+    e = eh.new(0.180); e.color = (0.60, 0.60, 0.60, 1)
     nt.links.new(sep.outputs["Z"], hz.inputs["Fac"])
 
-    # drifting wisps
-    mp = nt.nodes.new("ShaderNodeMapping")
-    mp.name = "SteamDrift"
-    mp.location = (-1000, -520)
-    mp.inputs["Scale"].default_value = (26.0, 26.0, 8.5)
-    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
-    nz = _add(nt, "ShaderNodeTexNoise", (-780, -520), in_Scale=3.0, in_Detail=7.0, in_Roughness=0.68, in_Distortion=2.8)
-    nt.links.new(mp.outputs["Vector"], nz.inputs["Vector"])
+    # macro billows (advected by SteamDrift)
+    mpm = mapn("SteamDrift", (-980, -420), (14.0, 19.0, 5.5))
+    nz = _add(nt, "ShaderNodeTexNoise", (-780, -420), in_Scale=2.4, in_Detail=5.0, in_Roughness=0.63, in_Distortion=2.0)
+    nt.links.new(mpm.outputs["Vector"], nz.inputs["Vector"])
     nr = nt.nodes.new("ShaderNodeValToRGB")
-    nr.location = (-560, -520)
+    nr.location = (-560, -420)
     nr.color_ramp.interpolation = "EASE"
     en = nr.color_ramp.elements
-    en[0].position = 0.53
+    en[0].position = 0.37
     en[0].color = (0, 0, 0, 1)
-    en[1].position = 0.69
+    en[1].position = 0.65
     en[1].color = (1, 1, 1, 1)
     nt.links.new(nz.outputs["Fac"], nr.inputs["Fac"])
 
-    m1 = math("MULTIPLY", (-20, 0))
-    nt.links.new(rad.outputs[0], m1.inputs[0])
-    nt.links.new(hz.outputs["Color"], m1.inputs[1])
-    m2 = math("MULTIPLY", (120, 0))
-    nt.links.new(m1.outputs[0], m2.inputs[0])
-    nt.links.new(nr.outputs["Color"], m2.inputs[1])
+    # fine fibres (advected faster by SteamDriftFine)
+    mpf = mapn("SteamDriftFine", (-980, -700), (38.0, 38.0, 13.0))
+    nzf = _add(nt, "ShaderNodeTexNoise", (-780, -700), in_Scale=2.8, in_Detail=8.0, in_Roughness=0.72, in_Distortion=3.6)
+    nt.links.new(mpf.outputs["Vector"], nzf.inputs["Vector"])
+    nrf = nt.nodes.new("ShaderNodeValToRGB")
+    nrf.location = (-560, -700)
+    nrf.color_ramp.interpolation = "EASE"
+    ef = nrf.color_ramp.elements
+    ef[0].position = 0.42
+    ef[0].color = (0, 0, 0, 1)
+    ef[1].position = 0.70
+    ef[1].color = (1, 1, 1, 1)
+    nt.links.new(nzf.outputs["Fac"], nrf.inputs["Fac"])
+
+    # wisp = 0.45*macro + 0.55*macro*fine  (macro clouds broken by fine fibres)
+    mf = math("MULTIPLY", (-280, -520))
+    nt.links.new(nr.outputs["Color"], mf.inputs[0])
+    nt.links.new(nrf.outputs["Color"], mf.inputs[1])
+    w1 = math("MULTIPLY", (-100, -460))
+    nt.links.new(nr.outputs["Color"], w1.inputs[0])
+    w1.inputs[1].default_value = 0.45
+    w2 = math("MULTIPLY", (-100, -580))
+    nt.links.new(mf.outputs[0], w2.inputs[0])
+    w2.inputs[1].default_value = 0.55
+    wisp = math("ADD", (80, -520))
+    nt.links.new(w1.outputs[0], wisp.inputs[0])
+    nt.links.new(w2.outputs[0], wisp.inputs[1])
+
+    # height-driven erosion: subtract 1.9*z so upper steam only survives in isolated thin tendrils
+    zk = math("MULTIPLY", (80, -700))
+    nt.links.new(sep.outputs["Z"], zk.inputs[0])
+    zk.inputs[1].default_value = 1.35
+    ero = math("SUBTRACT", (260, -600), clampv=True)
+    nt.links.new(wisp.outputs[0], ero.inputs[0])
+    nt.links.new(zk.outputs[0], ero.inputs[1])
+
+    d1 = math("MULTIPLY", (440, 100))
+    nt.links.new(rad.outputs[0], d1.inputs[0])
+    nt.links.new(hz.outputs["Color"], d1.inputs[1])
+    d2 = math("MULTIPLY", (620, 100))
+    nt.links.new(d1.outputs[0], d2.inputs[0])
+    nt.links.new(ero.outputs[0], d2.inputs[1])
+
     # master density value (keyframed)
     val = nt.nodes.new("ShaderNodeValue")
     val.name = "DensityScale"
     val.label = "DensityScale"
-    val.location = (120, -160)
+    val.location = (620, -160)
     val.outputs[0].default_value = 0.0
-    m3 = math("MULTIPLY", (280, 0))
-    nt.links.new(m2.outputs[0], m3.inputs[0])
+    m3 = math("MULTIPLY", (820, 0))
+    nt.links.new(d2.outputs[0], m3.inputs[0])
     nt.links.new(val.outputs[0], m3.inputs[1])
     nt.links.new(m3.outputs[0], pv.inputs["Density"])
     nt.links.new(pv.outputs[0], out.inputs["Volume"])

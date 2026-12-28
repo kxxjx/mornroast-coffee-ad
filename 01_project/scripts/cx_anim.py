@@ -350,28 +350,37 @@ def animate_fx(fx, cams, mats):
 def animate_steam(mats):
     nt = mats["steam"].node_tree
     val = nt.nodes["DensityScale"].outputs[0]
-    # v1.2: steam breathes with the cup — stays soft while the cup is carried aside, then blooms on the counter
-    for f, v in ((1, 0.0), (282, 0.0), (292, 45.0), (312, 130.0), (350, 145.0), (368, 145.0),
-                 (380, 45.0), (392, 35.0), (400, 42.0), (404, 55.0), (408, 95.0), (414, 140.0), (424, 168.0), (432, 184.0)):
+    # v1.3: slower cup carry (f368-416) — steam stays soft while the cup travels, then billows up on the counter
+    for f, v in ((1, 0.0), (282, 0.0), (292, 80.0), (312, 240.0), (350, 265.0), (368, 265.0),
+                 (382, 78.0), (396, 52.0), (408, 58.0), (414, 72.0), (418, 108.0), (422, 165.0),
+                 (426, 230.0), (430, 290.0), (432, 315.0)):
         val.default_value = v
         nt.keyframe_insert(data_path='nodes["DensityScale"].outputs[0].default_value', frame=f)
     drift = nt.nodes["SteamDrift"]
-    for f, z in ((1, 0.0), (282, 0.0), (432, 0.90)):
+    for f, z in ((1, 0.0), (282, 0.0), (432, 1.15)):
         drift.inputs["Location"].default_value[2] = z
         nt.keyframe_insert(data_path='nodes["SteamDrift"].inputs[1].default_value', frame=f, index=2)
-    # gentle side-to-side sway (adds life to the plume)
+    fine = nt.nodes["SteamDriftFine"]
+    for f, z in ((1, 0.0), (282, 0.0), (432, 2.20)):
+        fine.inputs["Location"].default_value[2] = z
+        nt.keyframe_insert(data_path='nodes["SteamDriftFine"].inputs[1].default_value', frame=f, index=2)
+    # gentle side-to-side sway + counter-flowing fine fibres (adds life to the plume)
     for f in list(range(282, 433, 8)) + [432]:
         ph = (f - 282) * 0.085
-        drift.inputs["Location"].default_value[0] = 0.045 * math.sin(ph)
-        drift.inputs["Location"].default_value[1] = 0.022 * math.sin(ph * 0.63 + 1.1)
+        drift.inputs["Location"].default_value[0] = 0.060 * math.sin(ph * 1.05)
+        drift.inputs["Location"].default_value[1] = 0.030 * math.sin(ph * 0.68 + 1.1)
         nt.keyframe_insert(data_path='nodes["SteamDrift"].inputs[1].default_value', frame=f, index=0)
         nt.keyframe_insert(data_path='nodes["SteamDrift"].inputs[1].default_value', frame=f, index=1)
-    smooth_id(nt, linear_paths=["SteamDrift"])
+        fine.inputs["Location"].default_value[0] = 0.090 * math.sin(ph * 1.45 + 0.7)
+        fine.inputs["Location"].default_value[1] = 0.045 * math.sin(ph * 1.10 + 2.0)
+        nt.keyframe_insert(data_path='nodes["SteamDriftFine"].inputs[1].default_value', frame=f, index=0)
+        nt.keyframe_insert(data_path='nodes["SteamDriftFine"].inputs[1].default_value', frame=f, index=1)
+    smooth_id(nt, linear_paths=["SteamDrift", "SteamDriftFine"])
     smooth_id(nt, linear_paths=["DensityScale"])
 
 
 def animate_cup_move(fx, steam=None, lights=None):
-    """v1.2 — after the last tail drop lands (f366), lift the finished cup off the drip tray and set it
+    """v1.3 — after the last tail drop lands (f366), lift the finished cup off the drip tray and set it
     down on the walnut counter beside the machine (front-right). Everything attached to the cup
     (porcelain, handle, coffee liquid, crema, swirl control, steam plume, cup follow-spot) rides a
     dedicated CUP_Root empty; existing per-object keyframes stay local and untouched.
@@ -380,7 +389,8 @@ def animate_cup_move(fx, steam=None, lights=None):
     quintic smootherstep so velocity AND acceleration are zero at both ends. The cup rises off the tray,
     sweeps forward around the steam-wand tip at full height, then eases down onto a spot on the right
     counter that is clear of every linen edge and coffee bean (the single bean that used to sit in the
-    landing zone is relocated at the S02->S03 cut in animate_beans_s03)."""
+    landing zone is relocated at the S02->S03 cut in animate_beans_s03).
+    v1.3: carry extended to 48 frames (f368-416, 2.00 s) so the move reads as slow, graceful and unhurried."""
     root = bpy.data.objects.get("CUP_Root")
     if root is None:
         root = bpy.data.objects.new("CUP_Root", None)
@@ -404,7 +414,7 @@ def animate_cup_move(fx, steam=None, lights=None):
     P3 = Vector((0.350, -0.322, 0.000))      # walnut counter, right of napkin, >= 3 cm clear of every bean
     P1 = Vector((0.000, -0.355, 0.085))      # rises off tray, clears steam-wand tip (0.142,-0.273,0.070)
     P2 = Vector((0.240, -0.405, 0.090))      # full-height forward sweep in front of the wand
-    F0, F_END = 368, 404                      # last drip lands f366; 36 frames = 1.50 s single eased arc
+    F0, F_END = 368, 416                      # last drip lands f366; v1.3: 48 frames = 2.00 s slow single eased arc
 
     def _bez(s):
         q = 1.0 - s

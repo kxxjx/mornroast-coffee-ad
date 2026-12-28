@@ -1,6 +1,6 @@
 {
   "schema": "mornroast.delivery.manifest/1.0",
-  "generated_at": "2026-12-28T19:52:52+08:00",
+  "generated_at": "2026-12-28T21:05:54+08:00",
   "order": {
     "platform": "ClawHunt",
     "problem_id": 4656,
@@ -142,7 +142,7 @@
       "lens_mm": 50,
       "fstop": "2.2->2.4->3.8->4.4",
       "samples": 48,
-      "beats": "crema close-up + steam; 6 tail drips (f289.5/297/306/318/334/356, last lands f366); pull-back f312-378; f368-404 CUP_Root carry: one continuous cubic-Bezier arc (quintic smootherstep ease) off the tray, forward around the steam wand at full height, then right down to walnut counter (+0.350,-0.322) with cup+crema+steam+spot; SET_Bean_08 relocated at the S02->S03 cut so the landing zone and path are clear of every coffee bean; end card 晨焙 MORNROAST fade/slide f382-412; steam re-blooms f404-432; hero hold to f432"
+      "beats": "crema close-up + steam; 6 tail drips (f289.5/297/306/318/334/356, last lands f366); pull-back f312-378; f368-416 CUP_Root carry: one continuous cubic-Bezier arc (quintic smootherstep ease, 48 frames = 2.00 s) off the tray, forward around the steam wand at full height, then right down to walnut counter (+0.350,-0.322) with cup+crema+steam+spot, clear of every coffee bean; SET_Bean_08 relocated at the S02->S03 cut; steam rebuilt as domain-warped dual-noise curling wisps with height erosion (density f382=78 -> f396=52 -> f408=58 -> f414=72 -> f424=165 -> f430=290 -> f432=315); end card 晨焙 MORNROAST fade/slide f382-412; hero hold to f432"
     }
   ],
   "audio": {
@@ -167,11 +167,11 @@
     },
     "shot_03": {
       "frames": 144,
-      "bytes": 1297372071,
+      "bytes": 1300190453,
       "format": "PNG RGB 16-bit 1920x1080"
     }
   },
-  "fx_approach": "Deterministic keyframed FX + procedural volume, per bid fallback clause (Mantaflow replaced): liquid meniscus mesh + crema top with animated Wave ripples, bevel-curve coffee streams, 11 drip meshes, 18 splash meshes, Principled Volume steam plume with animated density/drift. Zero simulation caches; any frame renders directly; rebuild-safe on any Blender 5.3.x.",
+  "fx_approach": "Deterministic keyframed FX + procedural volume, per bid fallback clause (Mantaflow replaced): liquid meniscus mesh + crema top with animated Wave ripples, bevel-curve coffee streams, 11 drip meshes, 18 splash meshes, Principled Volume steam plume rebuilt as a domain-warped dual-noise curling wisp volume with radial snake-column falloff, height envelope/erosion and animated density/drift. Zero simulation caches; any frame renders directly; rebuild-safe on any Blender 5.3.x.",
   "third_party": [
     {
       "id": "TP-001",
@@ -191,7 +191,7 @@
   },
   "verification": {
     "verify_blend": "38 passed, 0 failed",
-    "verify_fx": "14 passed, 0 failed",
+    "verify_fx": "15 passed, 0 failed",
     "verify_bake": "13 passed, 0 failed",
     "verify_edit": "11 passed, 0 failed",
     "verify_video": "11 passed, 0 failed",
@@ -210,7 +210,7 @@
   },
   "delivery_links": {
     "github_repo": "https://github.com/kxxjx/mornroast-coffee-ad",
-    "commit": "db66572775d97ab491dca29ec82bd17a7d3eba7b",
+    "commit": "",
     "release_assets": "https://github.com/kxxjx/mornroast-coffee-ad/releases/tag/v1.0",
     "frames_note": "432 full-res 16-bit PNG frames (04_render/shot_01..03) are archived as split ZIP volumes in the GitHub Release assets and attached to the ClawHunt workroom; they are byte-identical to 04_render in a local unpack and can also be regenerated with 01_project/scripts/render_frames.py."
   },
@@ -230,21 +230,27 @@
     {
       "version": "1.2",
       "date": "2026-12-28",
-      "status": "delivery revision (look review: smoother cup carry + no bean clipping)",
+      "status": "delivery revision, superseded by v1.3 preview rework",
       "notes": "S03 cup carry re-authored as ONE continuous cubic-Bezier arc in 3D (P0 (0,-0.205,0.038), P1 (0,-0.355,0.085), P2 (0.240,-0.405,0.090), P3 (0.350,-0.322,0.000)) timed with a quintic smootherstep over 36 frames f368-404 (1.50 s), removing the sharp mid-point stop/90-degree corner of v1.1; start/end step speed < 1 mm/frame, peak speed ~24 mm/frame, max direction change 6.9 deg. Landing spot moved to (0.350,-0.322) and the single coffee bean SET_Bean_08 that sat under/along the old landing path is relocated to (0.250,-0.440) with a CONSTANT interpolation jump exactly at the S02->S03 cut (f289), when the bean is out of frame; frames 1-288 keep the original bean layout. Verified minimum cup-body-to-bean horizontal clearance 29.8 mm over f360-432 and 37.8 mm at the f432 landing. Steam re-time tweaked to the new landing (density f408=95, f414=140, f432=184). S01/S02 frames untouched; S03 144 frames re-rendered, film re-encoded, previews/reports/manifest updated."
+    },
+    {
+      "version": "1.3",
+      "date": "2026-12-28",
+      "status": "delivery revision (in-house look review: slower cup carry + more realistic steam)",
+      "notes": "S03 rework after look review (\"move it slower, and make the steam more realistic\"). (1) Cup carry slowed: same cubic-Bezier path and quintic smootherstep, now F0=368 to F_END=416 = 48 frames (2.00 s, 1.33x longer than v1.2 36 frames); the cup is still mid-flight at f400 (remaining 100.5 mm) and settles at f416; verified start/end step speed 0.28/0.29 mm/frame, peak 18.1 mm/frame, max adjacent-frame direction change 5.2 deg, min body-to-bean clearance 29.9 mm over f360-432, landing edge gap 37.8 mm. (2) Steam volume rebuilt in MAT_Vol_Steam: domain warp + snake centreline radial falloff + height envelope/erosion + two animated drifting noise layers (macro puffs + fine filaments), shape zs 0..0.245 m rs 0.022..0.115 m, anisotropy 0.45; density re-timed (f382=78, f396=52, f408=58, f414=72, f418=108, f422=165, f426=230, f430=290, f432=315) so the plume breaks into curling translucent wisps at the cup rim and re-blooms beside the machine. (3) verify_fx extended with v1.3 slower-carry assertion (15 passed, 0 failed). S01/S02 frames untouched; S03 144 frames re-rendered at 1080p/48 TAA, film re-encoded, previews/reports/manifest updated."
     }
   ],
   "files": [
     {
       "path": "01_project/coffee_ad.blend",
-      "bytes": 10751251,
-      "sha256": "5c7148edbf8966ff55810b9b00eca0f6069929c47b32fe001b72533a9d04d71f",
+      "bytes": 10755769,
+      "sha256": "d37420299d429ec9b15895a4fcb35ea9f3071464038e2d09b86fac0717bb4e62",
       "role": "editable source project (Blender 5.3.1)"
     },
     {
       "path": "07_output/coffee_ad_1080p24.mp4",
-      "bytes": 10070324,
-      "sha256": "fec9241e474f2820cc449fb07e1a1de989b952cf601b0eef974c29739e2669bc",
+      "bytes": 10034934,
+      "sha256": "36c0bf3b2e1f46ca5258c3ee9f93a679f44c2192be1f2f9a8666778671e9783f",
       "role": "final film 18.0s 1920x1080 24fps H.264/AAC"
     },
     {
@@ -291,14 +297,14 @@
     },
     {
       "path": "README.md",
-      "bytes": 15190,
-      "sha256": "c9c594a6cd810ffd32b9769245070f08911359ba52b72b5427f7d83087abcfc8",
+      "bytes": 16691,
+      "sha256": "ad053e0bde120cd8b34fe2e0e2c7bf54c54b2f36597e8a393b0ab52de1bd04b2",
       "role": "delivery guide"
     },
     {
       "path": "shotlist.csv",
-      "bytes": 2244,
-      "sha256": "2dd78343e8faf0d341330b4655a252247a2eb8c1464f45f9a2b679690387529f",
+      "bytes": 2263,
+      "sha256": "7fd7d0ee59c613c5c43491cd7bab7e8a1ed66d0e9b1c8bfe08e15a3d653b3405",
       "role": "shot list"
     },
     {
@@ -315,8 +321,8 @@
     },
     {
       "path": "rights/CREATOR_AND_RIGHTS.md",
-      "bytes": 5008,
-      "sha256": "a26bed4991a5c121c29e6d56b398639a38a59a09f188fca411db7e24438dc91a",
+      "bytes": 5138,
+      "sha256": "f3935615b15182a44ac2d4fc3d529dbe9f6fe4111f04a463bea56970d7b17e87",
       "role": "rights declaration"
     },
     {
@@ -358,7 +364,7 @@
     {
       "path": "04_render/SHA256SUMS.txt",
       "bytes": 1212,
-      "sha256": "f8a7a77893f076b8923a196cd53a16ad3f8b447dcc1761e3ee47fa76c4485a00",
+      "sha256": "31dd3e066f8a4fcf8e695bafe73ebe93c9eeaf621a0408a1746264141cb4ed6a",
       "role": "SHA-256 checksums of the 12 Release split ZIP volumes"
     },
     {
@@ -369,8 +375,8 @@
     },
     {
       "path": "verify/verify_fx.py",
-      "bytes": 10530,
-      "sha256": "62b1fc3c8334fa73a67f565c587b9b60e3dd1a126679aeee1a1e7b8aa5593f7f",
+      "bytes": 11320,
+      "sha256": "8dc828bcfade1586ea338e9b108987c387656cdff3a04d366921b3f97cfa3117",
       "role": "verifier: FX numeric"
     },
     {
@@ -435,14 +441,14 @@
     },
     {
       "path": "verify/fx_report.txt",
-      "bytes": 2524,
-      "sha256": "8b434b2c6e9ef05ab038b125d5480bd79738cde1940804d96b26a5b4d5290167",
+      "bytes": 2714,
+      "sha256": "bc6bf62452d5025b3ab90b0edff1c2bc673f5b98d90be1e352689d39214791c8",
       "role": "report: FX numeric"
     },
     {
       "path": "verify/bake_report.txt",
       "bytes": 1780,
-      "sha256": "66916150d68918a5577eb83f2255db996a1f3e40472df98a01ea2622e210248d",
+      "sha256": "ed9c94a2ee711f87de35aaa00e94120ac7075ee167a66bbe006fd2a651b6ee81",
       "role": "report: cache-free playback at f200/f260 (fallback clause)"
     },
     {
@@ -454,25 +460,25 @@
     {
       "path": "verify/ffprobe.txt",
       "bytes": 3920,
-      "sha256": "89619039eb210f0fc4173a0ab81c316c0e55f929ae796b758f6f754db89d3c43",
+      "sha256": "8ab57f2f2513eeb6dcc4ec8dc6dcf9f4a3b29d1aadbfb5012fab5debaa0b293b",
       "role": "report: raw ffprobe"
     },
     {
       "path": "verify/video_report.txt",
       "bytes": 574,
-      "sha256": "7af6761e057186893e8d3f64c744351991f6fc5c6c7bd081ae6246e12bb7e7f5",
+      "sha256": "423785c0f7fa1a8c4d154f9cd57b565ad9d0f931974f13e6560821e7befc2003",
       "role": "report: video assertions"
     },
     {
       "path": "08_preview/previews_report.txt",
       "bytes": 654,
-      "sha256": "3dd828929e773c84f09daca53a651162666afe942e3c7375e647a6a66cc9a2f7",
+      "sha256": "3988363e4c7cb42b50015938e9ef1429d9cc1955248e344514a7852cf99c1182",
       "role": "report: previews + same-frame diff"
     },
     {
       "path": "verify/check_tree.txt",
       "bytes": 56350,
-      "sha256": "bda76dcf873f1dc0d7255aab74557df2a1be364562749f676671df7d4d9ed6bd",
+      "sha256": "c0ac0a32f1a344d62195998daf89f6e5ba913a9cfffc4db2f299dd3006159b0a",
       "role": "report: all-file SHA-256 inventory"
     }
   ]

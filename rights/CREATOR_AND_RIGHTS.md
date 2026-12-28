@@ -2,7 +2,7 @@
 
 项目：**MORNROAST 晨焙 — 意式咖啡机萃取全过程广告（18.0 s）**
 对应订单：ClawHunt 问题 **#4656**「Blender 工程 BA-034/270｜商业广告类：咖啡机：萃取全过程，咖啡液注入杯中（25 元/秒）」
-交付版本：v1.2（manifest.revisions[0..2]；v1.2 为交付前看片返修），日期：2026-12-28
+交付版本：v1.3（manifest.revisions[0..3]；v1.3 为交付前看片返修），日期：2026-12-28
 
 ## 1. 创作者与权属主体
 
@@ -18,8 +18,8 @@
 
 - **模型 / 场景**：`01_project/scripts/cx_machine.py`、`cx_fx.py`、`cx_stage.py` 逐件程序化建模（旋转体、倒角盒体、曲线管、文字网格），共 242 个对象（207 个网格、8 盏灯、3 台相机、1 副 6 骨骼骨架与 23 个空物体辅助，含 S03 搬运杯组的 `CUP_Root`）。无任何导入的第三方模型、扫描件或资产库。
 - **材质**：`cx_materials.py` 程序化 PBR（28 个材质，噪声/波纹/Voronoi/渐变节点）；**零位图贴图、零外部 HDRI**（世界环境由着色器节点程序化构造）。
-- **绑定 / 动画**：`cx_anim.py` 关键帧驱动（骨架 6 骨骼：root / pf_handle / gauge_needle / steam_wand / steam_wand_tip / brew_button），3 台相机各自带位置、旋转、对焦距离、光圈动画，由 3 个时间线 marker 绑定切换；S03 f368–404 由 `CUP_Root` 逐帧关键帧把杯组（杯身/杯柄/咖啡液/Crema/旋涡/热气/杯部聚光）沿单条三次贝塞尔 + 五次 smootherstep 平滑弧线从接水盘搬至咖啡机右侧木台；`SET_Bean_08` 在 S02→S03 切镜帧 f289 以 CONSTANT 插值移到落点之外，全程与咖啡豆无穿插。
-- **特效**：咖啡液面、crema 旋涡（含两个 Wave 涟漪修改器）、双导流嘴咖啡流（贝塞尔曲线 + 流动凹凸映射）、滴落与小液滴、程序化体积蒸汽，全部由确定性关键帧/节点参数驱动（无仿真缓存，见 `03_cache/README.txt`）。
+- **绑定 / 动画**：`cx_anim.py` 关键帧驱动（骨架 6 骨骼：root / pf_handle / gauge_needle / steam_wand / steam_wand_tip / brew_button），3 台相机各自带位置、旋转、对焦距离、光圈动画，由 3 个时间线 marker 绑定切换；S03 f368–416 由 `CUP_Root` 逐帧关键帧把杯组（杯身/杯柄/咖啡液/Crema/旋涡/热气/杯部聚光）沿单条三次贝塞尔 + 五次 smootherstep 平滑弧线（48 帧 / 2.00 s）从接水盘搬至咖啡机右侧木台；`SET_Bean_08` 在 S02→S03 切镜帧 f289 以 CONSTANT 插值移到落点之外，全程与咖啡豆无穿插。
+- **特效**：咖啡液面、crema 旋涡（含两个 Wave 涟漪修改器）、双导流嘴咖啡流（贝塞尔曲线 + 流动凹凸映射）、滴落与小液滴、程序化体积蒸汽（v1.3：域扭曲 + 蛇形径向衰减 + 双噪声卷须 + 高度侵蚀，两层漂移节点逐帧动画），全部由确定性关键帧/节点参数驱动（无仿真缓存，见 `03_cache/README.txt`）。
 - **音乐 / 音效**：`06_audio/make_audio.py` 使用 numpy 从零合成（正弦/带通噪声/包络），48 kHz 立体声 16-bit PCM，18.000 s，**无任何采样、录音或第三方音乐**。
 - **文字 / 商标**：品牌「晨焙 MORNROAST」「ESPRESSO · MILANO」「ESPRESSO · 9 BAR · 25 SEC」为本项目原创虚构品牌文案，不对应任何真实商标、企业或人物。
 - **字体**：唯一第三方素材为 Noto Serif SC SemiBold（SIL OFL 1.1），已打包进 `.blend`，许可证随包（`02_assets/fonts/OFL.txt`），许可证据见 `LICENSE_EVIDENCE.md`、BOM 见 `THIRD_PARTY_BOM.csv`。
