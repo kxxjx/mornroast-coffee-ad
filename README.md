@@ -47,9 +47,9 @@
 ├─ 05_edit/edit.blend + make_edit.py + encode_edit.py    Blender VSE 剪辑/编码工程
 ├─ 06_audio/make_audio.py + mornroast_coffee_ad_audio.wav
 ├─ 07_output/coffee_ad_1080p24.mp4 最终成片（18.0 s）
-├─ 08_preview/                     联系表 ×3 + 总览、逐镜低码率小样 ×3、同帧核对图、客户确认清单
+├─ 08_preview/                     联系表 ×3 + 总览、逐镜低码率小样 ×3、同帧核对图、客户确认清单、source_check/（f60/f220/f400 16-bit PNG 源帧，供仓库内复核）
 ├─ rights/                         创作及权属链、BOM、许可证据、权利合同附件
-├─ verify/                         6 个验收脚本 + 全部报告（verify_report / fx_report / edit_report / video_report / ffprobe / previews_report / check_tree）
+├─ verify/                         验收脚本 + 全部报告（verify_report / fx_report / bake_report / edit_report / video_report / ffprobe / previews_report / check_tree）
 ├─ manifest.json · shotlist.csv · README.md
 ```
 
@@ -67,12 +67,17 @@
    blender --background --factory-startup --python 05_edit/make_edit.py
    blender --background 05_edit/edit.blend --python 05_edit/encode_edit.py
    ```
-5. **验收复核**：`bash verify/run_all.sh`（需要 Blender 5.3.x；视频/预览段需 ffmpeg/ffprobe + python3 + Pillow）。报告全部落在 `verify/*.txt`。
+   说明：`01_project/scripts/bake_fluid.py` 是投标备选条款对应的入口；本版采用备选方案（零 Mantaflow 缓存），运行它只会确认“无需烘焙”（exit 0），不会生成缓存。
+5. **验收复核**：
+   - 完整交付包（已解压 432 帧）：`bash verify/run_all.sh`（FULL 模式，8 步全跑；需 Blender 5.3.x，视频/预览段需 ffmpeg/ffprobe + python3 + Pillow）；Windows 可用 `pwsh -File verify/run_all.ps1`（自动检测本机工具）。
+   - 仅 git clone 仓库（未解压 3.7GB 帧序列）：同一条 `bash verify/run_all.sh` 会自动进入 REPO 模式——跑 verify_blend / verify_fx / verify_bake / verify_video，以 MP4 + `08_preview/source_check/` 生成预览，并用 `check_tree.py --allow-missing-frames` 盘点；把 Release v1.0 的 12 个 ZIP 解压到 `04_render/` 后即恢复 FULL 模式（verify_edit、compare_frames、严格 check_tree 全部生效）。
+   - 所有报告落在 `verify/*.txt`；`run_all` 仅在退出码 0（全部 PASS）时视为通过。
 
 ## 5. 换机与依赖
 
 - `.blend`：0 个外部库、0 张外部位图贴图、0 个外部 HDRI、0 个缺失文件；字体已打包（`missing_files == 0`）。
-- 特效为**确定性关键帧 + 程序化体积**（按投标备选条款：Mantaflow 改为曲线/网格液体 + 粒子滴落），因此没有任何仿真缓存、无需重烘、任意帧可直达渲染。详见 `03_cache/README.txt` 与 `verify/fx_report.txt`。
+- **投标备选条款已启用**：投标正文写的「Mantaflow 液体+蒸汽烘焙缓存」在制作中按备选条款「Mantaflow 烘焙超时则液体改曲线网格+粒子滴落（目录与承诺不变）」替换为**确定性关键帧 + 程序化体积**——零仿真缓存、零重烘、任意帧可直达渲染、换机可复现。`03_cache/README.txt` 与 `verify/bake_report.txt` 记录此事；`verify_bake.py` 证明第 200/260 帧咖啡液网格在全新打开时即存在且反复拖动时间线后几何完全一致（f200 top_z 53.2471 mm、f260 top_z 83.6771 mm；13 项 PASS）。除该项外其余承诺全部按投标执行。
+- 字体：标题中文「晨焙」使用 Noto Serif SC SemiBold（SIL OFL 1.1，已打包并随包附许可）；这是全包唯一第三方素材。`02_assets/` 因此只含该开源字体与说明，材质 100% 程序化、无位图贴图。
 - 最终逐帧渲染：EEVEE 48 TAA samples（`.blend` 保存为 64）、体积 64 samples、运动模糊 5 steps、PNG 16-bit RGB；每帧约 10–19 s（Intel Core Ultra X7 358H 核显）。
 
 ## 6. 验证摘要（详见 `verify/`）
@@ -81,6 +86,7 @@
 |---|---|
 | `verify_report.txt` | fps/帧范围/分辨率/引擎/色彩管理/3 markers/3 相机动画/6 骨骼/蒙皮/外部依赖/字体 pack/无流体未烘焙修改器 等 38 项 |
 | `fx_report.txt` | f150/200/260/300/400 评估：液面 46.7→53.2→83.7→88.5 mm 单调上升、Crema 20.6→73.6 mm、咖啡流 0→1→0、蒸汽 0→87→189 等 9 项 |
+| `bake_report.txt` | 备选条款（零 Mantaflow 缓存）：无 FLUID 修改器/流体数据块；f200/f260 新开即存在咖啡液网格（192 顶点，top_z 53.25/83.68 mm）；反复拖动时间线后几何逐位一致；03_cache 仅 README；13 项 PASS |
 | `edit_report.txt` | edit.blend：4 条带（120/168/144 帧 + 1 音轨）、相对路径、H.264/AAC 参数、无缺失文件 |
 | `video_report.txt` + `ffprobe.txt` | 18.000 s、1920×1080、24 fps、h264/yuv420p、432 帧、aac 48k 立体声 |
 | `previews_report.txt` | 联系表、逐镜小样、同帧核对（源 16-bit PNG vs 解码 MP4 的平均绝对差） |

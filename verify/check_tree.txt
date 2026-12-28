@@ -1,8 +1,9 @@
 === check_tree.py :: delivery tree inventory (excluding work/ .git/ __pycache__) ===
-       10034  b44593a13900e86fc4bcd16ee37b5871150ffd77d208d6642144d2681fde32db  README.md
-       14292  42d3dc3978fb08d8aa1933b64cc21e58d333d4e20efa85afd76af0e51c932cd4  manifest.json
+       11888  d0cddea692a6ba678c0188ee0c0b4e27891f2147b16d1ccc60784b68b37c2e68  README.md
+       15453  3d87cef3c6b9d58f52b6108bee34d357d198befbb118ec1130ebdba0fc5bb02f  manifest.json
         1878  d3eebda9d1a513a13d262bb6dc0b18dbd7229ed4dd91201751c9e46d955a70c4  shotlist.csv
     10746534  1269f9420b32ded287e0092f61cbe14fdf420f2a1f2ee90de6596b6b94980ac0  01_project/coffee_ad.blend
+        2032  87eac5dc00f80c12a2278bedbcf39d26100d53dea7ce7c0aef10cdc312dc9ab7  01_project/scripts/bake_fluid.py
         6045  afce064c4a80e39b57a7d7ca06f081d9d672fab8780289b3d95e5137079c2975  01_project/scripts/build.py
        16217  35ca4460157b72ec563a0d2fd2d42476e22631c315601e3054172ae49ff19454  01_project/scripts/cx_anim.py
         8558  2f1e33c8aef765a8ac67c6257bbac19a59eabe1760a913c1c50495093fd5e87e  01_project/scripts/cx_fx.py
@@ -14,7 +15,7 @@
         1935  57cef18b469e41eb31733e6402d8ae9d2a1dc749a4796768c037d98a172a98d9  02_assets/README.md
     11771476  517d9736136b3b4e9aea742a7e1acda1922aea91a4425bd8db79281934055bf5  02_assets/fonts/NotoSerifSC-SemiBold.otf
         4301  6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2  02_assets/fonts/OFL.txt
-        2343  71a81c030bc9c4d5023846a93810bc81fc98cfb5c232060173365ffd7886acde  03_cache/README.txt
+        2912  6c086c321ddf4a6c42f6f64c882e099482ed8b3fe5173ef0c6cfd9497fd0816c  03_cache/README.txt
        17162  1e4532eb9b6ef85d8fb0c5da4fcee5556f793a436520a0cc91f639d7b96a1c3c  04_render/render_log.txt
      9480298  03236d5cebc7928607e829d2e85a0bef55991d94c02121b2cf4582e978941feb  04_render/shot_01/frame_0001.png
      9489234  5a0e4b9cb12a21199cf96951c339e8eaab8d7537b8b07a9ad58ae2edfbf1892b  04_render/shot_01/frame_0002.png
@@ -466,26 +467,32 @@
       360266  4af75a54a1a0e5fc144c8c4b3ec087cdac4028ee3f00f4ddf4dd9653b5f15b32  08_preview/preview_S03.mp4
          653  aedc07711ec2a522342573c61d720bae462008b2eb01d601e7dbd6692aedd028  08_preview/previews_report.txt
      2859809  306b1bde276c3aac994094321135a505a3c129dfe307b17127212cb20037a757  08_preview/same_frame_compare.png
+     9362773  2ccc1efed780856dcb45c22d233241c2a421b91c68505f5b5e5a2b950ee185b5  08_preview/source_check/shot_01/frame_0060.png
+     7551864  d7724e74221b8d710a12aca65d6effd9a3f8894b45446e2c7f6586d0adbfc74d  08_preview/source_check/shot_02/frame_0220.png
+     9587603  a6acd21017128fa6e6c2f1257886583ff43f2bc9bbd6721e17a7f81a38873950  08_preview/source_check/shot_03/frame_0400.png
         3663  125b88dfbf4b037f4766f78fa2c5f7143250c7cc877ba308bb9db24974f5e09c  rights/ATTACHMENT_RIGHTS_CONTRACT.md
         4580  19fbd0e0a57dff8f122808d0349bc3347fe3c62329f79c937099145b64281c4a  rights/CREATOR_AND_RIGHTS.md
         2452  7c8c3f92e938c60c78fcb91ced81542939931cfe6822ec46b692ad626ce11222  rights/LICENSE_EVIDENCE.md
         3289  84032f0a3c7d278c0fed8bc721e24daf457c35c0949bad2301613bbb69351d2c  rights/THIRD_PARTY_BOM.csv
-        4163  b82cb0b02e9215f33e41e0e113c754b9695b0485bafb8c6bccd17afb4f7e57da  verify/check_tree.py
+        1780  66916150d68918a5577eb83f2255db996a1f3e40472df98a01ea2622e210248d  verify/bake_report.txt
+        4888  1ea401d3bd9bc35f57d978a4c54b88954f3e185e81f674bda0b72d193865e693  verify/check_tree.py
         5656  fcb271977a5908335312f77edf019cc716a51709a0951bfd6e3b2401811b6747  verify/compare_frames.py
         1637  0cd67e9ef59addb8623b88386a551f37eb512a2e6c28005f98cb8e4c815725e2  verify/edit_report.txt
         3919  de2e071a0aac71928dbe3a2b70ce39222771e7b13fe4ed2588fc8e14d4f8bdba  verify/ffprobe.txt
         1412  97ba1cefae9a754867af8f9fddbedd43ca140409b46884eb63b70c896bc7a37e  verify/fx_report.txt
         6077  d51600f359aac2711616c2381b719949a09fdb63231631d3fdc7c486ba77af68  verify/make_previews_from_mp4.py
-        1327  5c7e0025177ae684addcdc161bced654e05a7988932a7a62528a159d79725c69  verify/run_all.sh
+        4319  f16aa768e648728cbc87c569ddf66b6424af2dc8d794aa8ae7ec8c05e15f583d  verify/run_all.ps1
+        3727  92227404ddb0b9a4a2cbc0566b1f34a0257d5d4cc64500e9aa1b7d92ee981831  verify/run_all.sh
+        6897  4389889da30e305b7b0e9b7f1284414086bee2a0a05d3546670ff3ee31b6a4b1  verify/verify_bake.py
         8038  325355f73eca44abdfd8608ca9ee6264628b592004d17d7c18734a5c6d50fabb  verify/verify_blend.py
         4400  c2a555d89e386424b6b83d9e205b59f476b47701665f69192cfee12cb9563cc7  verify/verify_edit.py
         4085  0cd81c65c09cb9497e5158b12911322a0671183cce1acc55b33732b22adda5e4  verify/verify_fx.py
         2824  383cf3abded5257805862ba00f2cf5cc1700191e0a20c42562eb74549af32e11  verify/verify_report.txt
         2460  ca45d9b5fdc789a03de8a143e3e9a28e1d5e2d0adef7a2b76f6ea08282b9a0eb  verify/verify_video.sh
          574  e45924b42414cdcb08998da1781f3a1a832558d270561ab167cbbf3fee3c177b  verify/video_report.txt
-FILES: 484   TOTAL_BYTES: 3817298419   TOTAL_MB: 3817.30
+FILES: 491   TOTAL_BYTES: 3843822396   TOTAL_MB: 3843.82
 04_render frames: {'shot_01': 120, 'shot_02': 168, 'shot_03': 144}
 [PASS] 04_render has 120 + 168 + 144 = 432 PNG frames
-[PASS] required entries present (43/43)
+[PASS] required entries present (50/50)
 [PASS] work/ scratch excluded from delivery tree
 SUMMARY: ALL CHECKS PASSED

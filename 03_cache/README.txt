@@ -20,7 +20,12 @@
    - 任意一帧都可以直接跳转渲染，不依赖时间轴顺序；
    - 重建场景只需 `01_project/scripts/build.py`（< 1 秒生成全部对象与关键帧）。
 
-验证：`verify/verify_fx.py` 会在 f150 / 200 / 260 / 300 / 400 上评估 depsgraph，确认咖啡液网格存在、液面单调上升、
-Crema 面积增长、咖啡流开合正确、蒸汽密度在 S03 生效，且全文件 FLUID 修改器数量为 0（报告见 `verify/fx_report.txt`）。
+验证：
+- `verify/verify_fx.py` 在 f150 / 200 / 260 / 300 / 400 上评估 depsgraph，确认咖啡液网格存在、液面单调上升、
+  Crema 面积增长、咖啡流开合正确、蒸汽密度在 S03 生效，且全文件 FLUID 修改器数量为 0（报告见 `verify/fx_report.txt`）。
+- `verify/verify_bake.py`（对应投标验收步骤②“第 200/260 帧咖啡液网格存在、不重烘”）：全新打开 .blend 不烘焙，
+  f200 / f260 咖啡液网格即存在（192 顶点，top_z 53.25 / 83.68 mm），scrub 到其它帧再回来几何逐位一致；
+  FLUID 修改器 0、流体数据块 0、缺失路径 0、帧 1–432 覆盖（报告见 `verify/bake_report.txt`，13 项 PASS）。
+- `01_project/scripts/bake_fluid.py` 是投标提到的烘焙入口：本版运行它只会确认“无需烘焙”并 exit 0（不会写出缓存）。
 
 如需传统 Mantaflow 缓存版本可另行约定（本包交付以“零缓存、零重烘、跨机即开”为目标）。

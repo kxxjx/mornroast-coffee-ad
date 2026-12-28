@@ -1,0 +1,18 @@
+=== verify_bake.py :: cache-free playback under the bid fallback clause ===
+BID_CLAUSE: "Mantaflow 烘焙超时则液体改曲线网格+粒子滴落（目录与承诺不变）"
+APPROACH: deterministic keyframed mesh FX (liquid meniscus, crema w/ Wave ripples, bevel-curve streams, 11 drips, 18 splashes) + procedural Principled Volume steam; zero simulation caches; 03_cache/README.txt documents the fallback.
+NOTE: this replaces the bid's Mantaflow-cache wording (03_cache cache frames = simulation frames). All other promises are unchanged.
+[PASS] FX_Coffee_Liquid object exists
+[PASS] FX_Crema_Top object exists
+[PASS] MAT_Vol_Steam material exists
+[PASS] zero FLUID (Mantaflow) modifiers — nothing to bake :: found=[]
+[PASS] zero fluid simulation datablocks in .blend :: fluid datablocks=0
+[PASS] f200: coffee liquid mesh exists inside cup on fresh open (no re-bake) :: verts=192 top_z=53.25 mm (bottom 45.80 mm)
+[PASS] f260: coffee liquid mesh exists inside cup on fresh open (no re-bake) :: verts=192 top_z=83.68 mm (bottom 45.80 mm)
+[PASS] f200 re-evaluated after scrubbing 400/150 -> identical geometry (no simulation drift) :: verts 192==192, top_z 53.2471 vs 53.2471 mm
+[PASS] f260 re-evaluated after scrubbing 60 -> identical geometry (deterministic, cache-free) :: verts 192==192, top_z 83.6771 vs 83.6771 mm
+[PASS] liquid / crema / steam driven by keyframes (liquid fcurves>=3, crema>=10, steam DensityScale keyed) :: liquid fcurves=3, crema fcurves=10, steam fcurves=4
+[PASS] 03_cache holds documentation only (no binary simulation cache required) :: files=['README.txt']
+[PASS] no missing cache/external paths on fresh open :: missing=[]
+[PASS] frame range 1..432 so 200 & 260 lie inside the shot timeline :: 1..432
+SUMMARY: 13 passed, 0 failed

@@ -1,6 +1,6 @@
 {
   "schema": "mornroast.delivery.manifest/1.0",
-  "generated_at": "2026-12-28T16:55:15+08:00",
+  "generated_at": "2026-12-28T17:25:57+08:00",
   "order": {
     "platform": "ClawHunt",
     "problem_id": 4656,
@@ -192,12 +192,15 @@
   "verification": {
     "verify_blend": "38 passed, 0 failed",
     "verify_fx": "9 passed, 0 failed",
-    "verify_edit": "see verify/edit_report.txt",
-    "verify_video": "see verify/video_report.txt",
-    "check_tree": "see verify/check_tree.txt",
+    "verify_bake": "13 passed, 0 failed",
+    "verify_edit": "11 passed, 0 failed",
+    "verify_video": "11 passed, 0 failed",
+    "check_tree": "ALL CHECKS PASSED (full local pack: 491 files, 432 frames, required entries 50/50)",
+    "run_all_ps1": "PASS (FULL mode on Windows host)",
     "reports": [
       "verify/verify_report.txt",
       "verify/fx_report.txt",
+      "verify/bake_report.txt",
       "verify/edit_report.txt",
       "verify/ffprobe.txt",
       "verify/video_report.txt",
@@ -276,8 +279,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 10034,
-      "sha256": "b44593a13900e86fc4bcd16ee37b5871150ffd77d208d6642144d2681fde32db",
+      "bytes": 11888,
+      "sha256": "d0cddea692a6ba678c0188ee0c0b4e27891f2147b16d1ccc60784b68b37c2e68",
       "role": "delivery guide"
     },
     {
@@ -341,6 +344,18 @@
       "role": "verifier: FX numeric"
     },
     {
+      "path": "verify/verify_bake.py",
+      "bytes": 6897,
+      "sha256": "4389889da30e305b7b0e9b7f1284414086bee2a0a05d3546670ff3ee31b6a4b1",
+      "role": "verifier: bid step 2 cache-free playback at f200/f260 (fallback clause)"
+    },
+    {
+      "path": "01_project/scripts/bake_fluid.py",
+      "bytes": 2032,
+      "sha256": "87eac5dc00f80c12a2278bedbcf39d26100d53dea7ce7c0aef10cdc312dc9ab7",
+      "role": "bid bake entry (fallback no-op: confirms nothing to bake)"
+    },
+    {
       "path": "verify/verify_edit.py",
       "bytes": 4400,
       "sha256": "c2a555d89e386424b6b83d9e205b59f476b47701665f69192cfee12cb9563cc7",
@@ -366,15 +381,21 @@
     },
     {
       "path": "verify/check_tree.py",
-      "bytes": 4163,
-      "sha256": "b82cb0b02e9215f33e41e0e113c754b9695b0485bafb8c6bccd17afb4f7e57da",
+      "bytes": 4888,
+      "sha256": "1ea401d3bd9bc35f57d978a4c54b88954f3e185e81f674bda0b72d193865e693",
       "role": "tree + hash manifest checker"
     },
     {
       "path": "verify/run_all.sh",
-      "bytes": 1327,
-      "sha256": "5c7e0025177ae684addcdc161bced654e05a7988932a7a62528a159d79725c69",
-      "role": "one-shot verifier runner"
+      "bytes": 3727,
+      "sha256": "92227404ddb0b9a4a2cbc0566b1f34a0257d5d4cc64500e9aa1b7d92ee981831",
+      "role": "one-shot verifier runner (Linux/macOS; FULL + REPO-only modes)"
+    },
+    {
+      "path": "verify/run_all.ps1",
+      "bytes": 4319,
+      "sha256": "f16aa768e648728cbc87c569ddf66b6424af2dc8d794aa8ae7ec8c05e15f583d",
+      "role": "one-shot verifier runner (Windows)"
     },
     {
       "path": "verify/verify_report.txt",
@@ -387,6 +408,12 @@
       "bytes": 1412,
       "sha256": "97ba1cefae9a754867af8f9fddbedd43ca140409b46884eb63b70c896bc7a37e",
       "role": "report: FX numeric"
+    },
+    {
+      "path": "verify/bake_report.txt",
+      "bytes": 1780,
+      "sha256": "66916150d68918a5577eb83f2255db996a1f3e40472df98a01ea2622e210248d",
+      "role": "report: cache-free playback at f200/f260 (fallback clause)"
     },
     {
       "path": "verify/edit_report.txt",
@@ -408,8 +435,8 @@
     },
     {
       "path": "verify/check_tree.txt",
-      "bytes": 55221,
-      "sha256": "d6002a27843bd0490c9408cc7c49368341471e70ef32827ea584178affd44e13",
+      "bytes": 56026,
+      "sha256": "f048b18bd31e16e86c9c41e446e88486c4f882a76cc7174c47c00c0139983e52",
       "role": "report: all-file SHA-256 inventory"
     }
   ]
