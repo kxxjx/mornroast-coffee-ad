@@ -414,8 +414,14 @@ def mat_volume_steam():
     m, nt, out = _new("MAT_Vol_Steam")
     pv = nt.nodes.new("ShaderNodeVolumePrincipled")
     pv.location = (420, 0)
-    pv.inputs["Color"].default_value = (0.98, 0.95, 0.90, 1)
-    pv.inputs["Anisotropy"].default_value = 0.35
+    pv.inputs["Color"].default_value = (1.0, 0.975, 0.935, 1)
+    pv.inputs["Anisotropy"].default_value = 0.30
+    # v1.1: a whisper of self-illumination so the steam reads as luminous back-lit vapour, not grey smoke
+    try:
+        pv.inputs["Emission Color"].default_value = (1.0, 0.94, 0.86, 1.0)
+        pv.inputs["Emission Strength"].default_value = 0.10
+    except Exception:
+        pass
     tc = nt.nodes.new("ShaderNodeTexCoord")
     tc.location = (-1250, 0)
     sep = nt.nodes.new("ShaderNodeSeparateXYZ")
@@ -466,29 +472,29 @@ def mat_volume_steam():
     e = hz.color_ramp.elements
     e[0].position = 0.0
     e[0].color = (0, 0, 0, 1)
-    e[1].position = 0.20
+    e[1].position = 0.205
     e[1].color = (0, 0, 0, 1)
-    em = e.new(0.030)
+    em = e.new(0.032)
     em.color = (1, 1, 1, 1)
-    e2 = e.new(0.125)
-    e2.color = (0.72, 0.72, 0.72, 1)
+    e2 = e.new(0.130)
+    e2.color = (0.78, 0.78, 0.78, 1)
     nt.links.new(sep.outputs["Z"], hz.inputs["Fac"])
 
     # drifting wisps
     mp = nt.nodes.new("ShaderNodeMapping")
     mp.name = "SteamDrift"
     mp.location = (-1000, -520)
-    mp.inputs["Scale"].default_value = (18.0, 18.0, 10.0)
+    mp.inputs["Scale"].default_value = (26.0, 26.0, 8.5)
     nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
-    nz = _add(nt, "ShaderNodeTexNoise", (-780, -520), in_Scale=3.0, in_Detail=6.0, in_Roughness=0.66, in_Distortion=2.0)
+    nz = _add(nt, "ShaderNodeTexNoise", (-780, -520), in_Scale=3.0, in_Detail=7.0, in_Roughness=0.68, in_Distortion=2.8)
     nt.links.new(mp.outputs["Vector"], nz.inputs["Vector"])
     nr = nt.nodes.new("ShaderNodeValToRGB")
     nr.location = (-560, -520)
     nr.color_ramp.interpolation = "EASE"
     en = nr.color_ramp.elements
-    en[0].position = 0.50
+    en[0].position = 0.53
     en[0].color = (0, 0, 0, 1)
-    en[1].position = 0.72
+    en[1].position = 0.69
     en[1].color = (1, 1, 1, 1)
     nt.links.new(nz.outputs["Fac"], nr.inputs["Fac"])
 

@@ -1,2 +1,4 @@
 encode start: 2026-12-28 16:47:54 engine=BLENDER_EEVEE fmt=FFMPEG ffmpeg=MPEG4/H264/HIGH path=//..\07_output\coffee_ad_1080p24.mp4
 encode done in 50.6s exists=True size=9880842
+encode start: 2026-12-28 18:32:27 engine=BLENDER_EEVEE fmt=FFMPEG ffmpeg=MPEG4/H264/HIGH path=//..\07_output\coffee_ad_1080p24.mp4
+encode done in 59.3s exists=True size=10058085

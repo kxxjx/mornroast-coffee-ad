@@ -33,7 +33,7 @@
             "start_time": "0.000000",
             "duration_ts": 221184,
             "duration": "18.000000",
-            "bit_rate": "4066513",
+            "bit_rate": "4145288",
             "bits_per_raw_sample": "8",
             "nb_frames": "432",
             "disposition": {
@@ -107,14 +107,14 @@
         "format_long_name": "QuickTime / MOV",
         "start_time": "0.000000",
         "duration": "18.006000",
-        "size": "9880842",
-        "bit_rate": "4390021",
+        "size": "10058085",
+        "bit_rate": "4468770",
         "probe_score": 100,
         "tags": {
             "major_brand": "isom",
             "minor_version": "512",
             "compatible_brands": "isomiso2avc1mp41",
-            "date": "2026/12/28 16:47:54",
+            "date": "2026/12/28 18:32:27",
             "encoder": "Lavf62.12.100"
         }
     }

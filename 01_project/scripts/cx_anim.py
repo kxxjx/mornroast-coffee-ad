@@ -350,22 +350,101 @@ def animate_fx(fx, cams, mats):
 def animate_steam(mats):
     nt = mats["steam"].node_tree
     val = nt.nodes["DensityScale"].outputs[0]
-    for f, v in ((1, 0.0), (282, 0.0), (292, 45.0), (312, 150.0), (350, 180.0), (432, 195.0)):
+    # v1.1: steam breathes with the cup — stays soft while the cup is carried aside, then blooms on the counter
+    for f, v in ((1, 0.0), (282, 0.0), (292, 45.0), (312, 130.0), (350, 145.0), (368, 145.0),
+                 (378, 50.0), (392, 35.0), (398, 45.0), (403, 60.0), (412, 130.0), (424, 168.0), (432, 182.0)):
         val.default_value = v
         nt.keyframe_insert(data_path='nodes["DensityScale"].outputs[0].default_value', frame=f)
     drift = nt.nodes["SteamDrift"]
-    for f, z in ((1, 0.0), (282, 0.0), (432, 0.70)):
+    for f, z in ((1, 0.0), (282, 0.0), (432, 0.90)):
         drift.inputs["Location"].default_value[2] = z
         nt.keyframe_insert(data_path='nodes["SteamDrift"].inputs[1].default_value', frame=f, index=2)
     # gentle side-to-side sway (adds life to the plume)
-    for f in range(282, 433, 10):
-        ph = (f - 282) * 0.075
-        drift.inputs["Location"].default_value[0] = 0.030 * math.sin(ph)
-        drift.inputs["Location"].default_value[1] = 0.016 * math.sin(ph * 0.63 + 1.1)
+    for f in list(range(282, 433, 8)) + [432]:
+        ph = (f - 282) * 0.085
+        drift.inputs["Location"].default_value[0] = 0.045 * math.sin(ph)
+        drift.inputs["Location"].default_value[1] = 0.022 * math.sin(ph * 0.63 + 1.1)
         nt.keyframe_insert(data_path='nodes["SteamDrift"].inputs[1].default_value', frame=f, index=0)
         nt.keyframe_insert(data_path='nodes["SteamDrift"].inputs[1].default_value', frame=f, index=1)
     smooth_id(nt, linear_paths=["SteamDrift"])
     smooth_id(nt, linear_paths=["DensityScale"])
+
+
+def animate_cup_move(fx, steam=None, lights=None):
+    """v1.1 — after the last tail drop lands (f366), lift the finished cup off the drip tray and set it
+    down on the walnut counter beside the machine (front-right). Everything attached to the cup
+    (porcelain, handle, coffee liquid, crema, swirl control, steam plume, cup follow-spot) rides a
+    dedicated CUP_Root empty; existing per-object keyframes stay local and untouched."""
+    root = bpy.data.objects.get("CUP_Root")
+    if root is None:
+        root = bpy.data.objects.new("CUP_Root", None)
+        root.empty_display_size = 0.05
+        c_cup = bpy.data.collections.get("02_CUP")
+        (c_cup or bpy.context.scene.collection).objects.link(root)
+    root.location = (0.0, 0.0, 0.0)
+
+    children = [fx.get("cup"), fx.get("cup_handle"), fx.get("liquid"), fx.get("crema"), fx.get("swirl"), steam]
+    if lights is not None:
+        children.append(lights.get("spot_cup"))
+    for ob in children:
+        if ob is None:
+            continue
+        ob.parent = root
+        # root sits at the world origin with identity transform -> parenting preserves world pose exactly
+        ob.matrix_parent_inverse.identity()
+
+    # absolute cup-base waypoints: off the drip tray, forward in front of the steam wand, then right onto the counter
+    START = Vector((0.000, -0.205, 0.038))
+    MID = Vector((0.000, -0.385, 0.060))     # clear of steam-wand tip (0.142, -0.273) and tray lip
+    END = Vector((0.335, -0.300, 0.000))     # walnut counter, right of the linen napkin
+    LIFT = 0.012                              # extra soft arc on the rightward move
+    F0, F_END = 368, 400                      # last drip lands f366; 32 frames = 1.33 s carry
+    TA = 0.40                                 # fraction of the move spent going forward
+
+    def _abs_pos(f):
+        t = (f - F0) / float(F_END - F0)
+        t = max(0.0, min(1.0, t))
+        s1 = min(t / TA, 1.0)
+        s1 = s1 * s1 * (3.0 - 2.0 * s1)
+        s2 = max(0.0, (t - TA) / (1.0 - TA))
+        s2 = min(max(s2, 0.0), 1.0)
+        s2 = s2 * s2 * (3.0 - 2.0 * s2)
+        if s2 <= 0.0:
+            pos = START.lerp(MID, s1)
+        else:
+            pos = MID.lerp(END, s2)
+            pos.z += LIFT * math.sin(math.pi * s2)
+        return pos
+
+    root.location = (0.0, 0.0, 0.0)
+    root.keyframe_insert("location", frame=1)
+    root.keyframe_insert("location", frame=F0 - 1)
+    for f in range(F0, F_END + 1):
+        pos = _abs_pos(f)
+        root.location = (pos.x, pos.y - START.y, pos.z - START.z)
+        root.keyframe_insert("location", frame=f)
+    root.location = (END.x, END.y - START.y, END.z - START.z)
+    root.keyframe_insert("location", frame=F_END + 6)
+    root.keyframe_insert("location", frame=432)
+    # sampled per frame; linear between samples gives a clean eased arc without overshoot
+    act = root.animation_data.action if root.animation_data else None
+    if act:
+        fcs = []
+        if hasattr(act, "fcurves") and len(getattr(act, "fcurves", [])) > 0:
+            fcs = list(act.fcurves)
+        else:
+            try:
+                for layer in act.layers:
+                    for strip in layer.strips:
+                        for bag in strip.channelbags:
+                            fcs.extend(bag.fcurves)
+            except Exception:
+                pass
+        for fc in fcs:
+            for kp in fc.keyframe_points:
+                kp.interpolation = "LINEAR"
+            fc.update()
+    return root
 
 
 def animate_all(cams, arm, fx, mats, lights=None, steam=None):
@@ -375,3 +454,4 @@ def animate_all(cams, arm, fx, mats, lights=None, steam=None):
     animate_fx(fx, cams, mats)
     if steam is not None:
         animate_steam(mats)
+    animate_cup_move(fx, steam=steam, lights=lights)

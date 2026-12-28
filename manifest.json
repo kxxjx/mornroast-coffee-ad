@@ -1,6 +1,6 @@
 {
   "schema": "mornroast.delivery.manifest/1.0",
-  "generated_at": "2026-12-28T17:25:57+08:00",
+  "generated_at": "2026-12-28T18:40:16+08:00",
   "order": {
     "platform": "ClawHunt",
     "problem_id": 4656,
@@ -73,12 +73,12 @@
       "08_HELPERS"
     ],
     "counts": {
-      "objects": 241,
+      "objects": 242,
       "meshes": 207,
       "lights": 8,
       "cameras": 3,
       "materials": 28,
-      "actions": 45
+      "actions": 46
     },
     "external_dependencies": 0,
     "linked_libraries": 0,
@@ -142,7 +142,7 @@
       "lens_mm": 50,
       "fstop": "2.2->2.4->3.8->4.4",
       "samples": 48,
-      "beats": "crema close-up + steam; 6 tail drips (f289.5/297/306/318/334/356); pull-back f312-378; end card 晨焙 MORNROAST fade/slide f382-412; hero hold to f432"
+      "beats": "crema close-up + steam; 6 tail drips (f289.5/297/306/318/334/356, last lands f366); pull-back f312-378; f368-400 CUP_Root carry: forward off tray to clear steam wand, then right to walnut counter (+0.335,-0.300) with cup+crema+steam+spot; end card 晨焙 MORNROAST fade/slide f382-412; steam re-blooms f403-432; hero hold to f432"
     }
   ],
   "audio": {
@@ -167,7 +167,7 @@
     },
     "shot_03": {
       "frames": 144,
-      "bytes": 1299677321,
+      "bytes": 1296865914,
       "format": "PNG RGB 16-bit 1920x1080"
     }
   },
@@ -195,7 +195,7 @@
     "verify_bake": "13 passed, 0 failed",
     "verify_edit": "11 passed, 0 failed",
     "verify_video": "11 passed, 0 failed",
-    "check_tree": "ALL CHECKS PASSED (full local pack: 491 files, 432 frames, required entries 50/50)",
+    "check_tree": "ALL CHECKS PASSED (full local pack: 494 files, 3,841,833,766 bytes, 432 frames, required entries 50/50)",
     "run_all_ps1": "PASS (FULL mode on Windows host)",
     "reports": [
       "verify/verify_report.txt",
@@ -217,22 +217,28 @@
   "revisions": [
     {
       "version": "1.0",
-      "date": "2026-12-27",
-      "status": "final delivery",
+      "date": "2026-12-28",
+      "status": "complete delivery (pre-review snapshot)",
       "notes": "First complete delivery: 18.0s 1080p24 film, 432 16-bit PNG frames, editable coffee_ad.blend + VSE edit.blend, original soundtrack, previews, rights package, verification reports."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-28",
+      "status": "final delivery (post-review polish of S03)",
+      "notes": "S03 rework after in-house look review: after the last tail drip (f366) the porcelain cup is lifted off the drip tray and carried with a 32-frame keyframed path (f368-400, CUP_Root) forward off the tray to clear the steam wand, then right onto the walnut counter beside the machine (base from (0,-0.205,0.038) to (+0.335,-0.300,0.000)); cup, handle, coffee liquid, crema, swirl control, steam plume and cup spot light move together. Steam was made subtler and re-timed to bloom again above the cup at its new spot (mesh height 0.24->0.21 m, emission 0.30->0.10, final density 250->182, noise scale 24/24/8->26/26/8.5). S01 and S02 frames are unchanged: the full extraction sequence (portafilter lock, brew button, pre-infusion, dual streams, crema rise, cut-off) remains intact. S03 144 frames re-rendered at 1080p/48 TAA, film re-encoded, previews/reports/manifest updated."
     }
   ],
   "files": [
     {
       "path": "01_project/coffee_ad.blend",
-      "bytes": 10746534,
-      "sha256": "1269f9420b32ded287e0092f61cbe14fdf420f2a1f2ee90de6596b6b94980ac0",
+      "bytes": 10750806,
+      "sha256": "21a9327c906913b19cec3c3ee0f0a449e40c08bf3cbbca3cfbdd6591fdea47a9",
       "role": "editable source project (Blender 5.3.1)"
     },
     {
       "path": "07_output/coffee_ad_1080p24.mp4",
-      "bytes": 9880842,
-      "sha256": "7c0c70360903645410002f14ea97e120da4d8a08382db0418fdf3bca561b3b43",
+      "bytes": 10058085,
+      "sha256": "65488faa3f0790b196a3ef40750a271b829a54e3669418f4e595255c587814ff",
       "role": "final film 18.0s 1920x1080 24fps H.264/AAC"
     },
     {
@@ -249,8 +255,8 @@
     },
     {
       "path": "01_project/scripts/build.py",
-      "bytes": 6045,
-      "sha256": "afce064c4a80e39b57a7d7ca06f081d9d672fab8780289b3d95e5137079c2975",
+      "bytes": 6095,
+      "sha256": "635009eaf6699092dd448957853a8b506f6fa3e1cf7fd4e430ac1753f0ce9807",
       "role": "full rebuild entry"
     },
     {
@@ -279,8 +285,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 11888,
-      "sha256": "d0cddea692a6ba678c0188ee0c0b4e27891f2147b16d1ccc60784b68b37c2e68",
+      "bytes": 13395,
+      "sha256": "dde1e89e4cb9a45ebb95f175330aef42b39bdca29ec286cdf04af9fbffc52604",
       "role": "delivery guide"
     },
     {
@@ -303,8 +309,8 @@
     },
     {
       "path": "rights/CREATOR_AND_RIGHTS.md",
-      "bytes": 4580,
-      "sha256": "19fbd0e0a57dff8f122808d0349bc3347fe3c62329f79c937099145b64281c4a",
+      "bytes": 4837,
+      "sha256": "8a43aa3af8aefe07697308cecb9bce67f3e28ad34b0e1820bdfead121b00085d",
       "role": "rights declaration"
     },
     {
@@ -332,6 +338,24 @@
       "role": "client check checklist"
     },
     {
+      "path": "08_preview/blocking_3s.mp4",
+      "bytes": 633661,
+      "sha256": "2e1515f2904adef674d4df21c3638d01a7587d63b55e43b06cb4bf3c2e1c64c0",
+      "role": "24h blocking teaser (3.000 s, 960x540, S02 f121-192 white-clay, scratch audio)"
+    },
+    {
+      "path": "08_preview/BLOCKING_NOTES.md",
+      "bytes": 1911,
+      "sha256": "7353a891a0590ee4dc910d3c0b4c7e547de8bfa4ffcf0d91eebaea4b15285e95",
+      "role": "blocking teaser notes and shot/frame mapping"
+    },
+    {
+      "path": "04_render/SHA256SUMS.txt",
+      "bytes": 1212,
+      "sha256": "c8829e2e2324d893319fe67289e26c5d3a092d4d52372def5fb0558407375cb2",
+      "role": "SHA-256 checksums of the 12 Release split ZIP volumes"
+    },
+    {
       "path": "verify/verify_blend.py",
       "bytes": 8038,
       "sha256": "325355f73eca44abdfd8608ca9ee6264628b592004d17d7c18734a5c6d50fabb",
@@ -339,8 +363,8 @@
     },
     {
       "path": "verify/verify_fx.py",
-      "bytes": 4085,
-      "sha256": "0cd81c65c09cb9497e5158b12911322a0671183cce1acc55b33732b22adda5e4",
+      "bytes": 4171,
+      "sha256": "873d891e552077c2e5ebdda9a78c7fb3ff0ddc315547d5687096fca6cc97331b",
       "role": "verifier: FX numeric"
     },
     {
@@ -400,13 +424,13 @@
     {
       "path": "verify/verify_report.txt",
       "bytes": 2824,
-      "sha256": "383cf3abded5257805862ba00f2cf5cc1700191e0a20c42562eb74549af32e11",
+      "sha256": "ee1fb33b9a0e8d8591b64766a87e18bdb0e52e4f31990cbbf9b851fe765146ad",
       "role": "report: blend spec"
     },
     {
       "path": "verify/fx_report.txt",
-      "bytes": 1412,
-      "sha256": "97ba1cefae9a754867af8f9fddbedd43ca140409b46884eb63b70c896bc7a37e",
+      "bytes": 1584,
+      "sha256": "b3df9d47e4e9e9c6bc6b8b037eff59ae08997ef7cd47572ea8bbd17deabceb00",
       "role": "report: FX numeric"
     },
     {
@@ -423,20 +447,20 @@
     },
     {
       "path": "verify/ffprobe.txt",
-      "bytes": 3919,
-      "sha256": "de2e071a0aac71928dbe3a2b70ce39222771e7b13fe4ed2588fc8e14d4f8bdba",
+      "bytes": 3920,
+      "sha256": "6df1b7f383b92c82586defca1163fb1a010d26a2bd7c55269963403337efd6f8",
       "role": "report: raw ffprobe"
     },
     {
       "path": "verify/video_report.txt",
       "bytes": 574,
-      "sha256": "e45924b42414cdcb08998da1781f3a1a832558d270561ab167cbbf3fee3c177b",
+      "sha256": "7af6761e057186893e8d3f64c744351991f6fc5c6c7bd081ae6246e12bb7e7f5",
       "role": "report: video assertions"
     },
     {
       "path": "verify/check_tree.txt",
-      "bytes": 56026,
-      "sha256": "f048b18bd31e16e86c9c41e446e88486c4f882a76cc7174c47c00c0139983e52",
+      "bytes": 56350,
+      "sha256": "3ce21d55c70124a4dd0029f564d0248b93378c72e6120b201b182fcca1d35e41",
       "role": "report: all-file SHA-256 inventory"
     }
   ]

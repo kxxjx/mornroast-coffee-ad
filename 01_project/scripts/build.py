@@ -134,6 +134,8 @@ def main():
 
     fx = FX.build_fx(c_cup, c_help, mats)
     fx["swirl"] = swirl
+    fx["cup"] = cup
+    fx["cup_handle"] = handle
     log("fx built: streams", len(fx["streams"]), "drops", len(fx["drops"]), "splashes", len(fx["splashes"]))
 
     STG.build_world()

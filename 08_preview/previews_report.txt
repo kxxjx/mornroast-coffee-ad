@@ -1,12 +1,12 @@
-source mp4: /home/user/Doubao/chats/38462130542390786/mornroast_vm/07_output/coffee_ad_1080p24.mp4  (9880842 bytes)
+source mp4: /home/user/Doubao/chats/38462130542390786/mornroast_vm/07_output/coffee_ad_1080p24.mp4  (10058085 bytes)
 wrote contact_sheet_S01.png  (1872, 1182)
 wrote contact_sheet_S02.png  (1872, 1182)
 wrote contact_sheet_S03.png  (1872, 1182)
 wrote contact_sheet_all.png  (1884, 924)
 same-frame frame 060 (shot_01): source-vs-mp4 mean|delta| = 1.50/255
 same-frame frame 220 (shot_02): source-vs-mp4 mean|delta| = 1.24/255
-same-frame frame 400 (shot_03): source-vs-mp4 mean|delta| = 1.54/255
+same-frame frame 400 (shot_03): source-vs-mp4 mean|delta| = 1.57/255
 wrote same_frame_compare.png  (1956, 1768)
 wrote preview_S01.mp4  0.24 MB  (5.00s)
 wrote preview_S02.mp4  0.29 MB  (7.00s)
-wrote preview_S03.mp4  0.36 MB  (6.00s)
+wrote preview_S03.mp4  0.38 MB  (6.00s)

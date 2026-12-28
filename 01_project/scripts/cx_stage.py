@@ -268,8 +268,8 @@ def build_steam(coll, mats):
     """Closed cone-shaped volume mesh above the cup carrying MAT_Vol_Steam (procedural drifting wisps)."""
     import math as _m
     seg = 48
-    zs = [0.0, 0.040, 0.085, 0.130, 0.175, 0.220]
-    rs = [0.024, 0.034, 0.045, 0.056, 0.065, 0.072]
+    zs = [0.0, 0.040, 0.085, 0.130, 0.175, 0.210]
+    rs = [0.022, 0.030, 0.040, 0.048, 0.055, 0.060]
     verts = []
     faces = []
     for z, r in zip(zs, rs):

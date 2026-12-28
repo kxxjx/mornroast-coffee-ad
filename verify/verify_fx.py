@@ -44,7 +44,7 @@ def main():
     sR = bpy.data.objects["Stream_R"]
 
     rows = []
-    for f in (150, 200, 260, 300, 400):
+    for f in (150, 200, 260, 300, 400, 412):
         sc.frame_set(f)
         dg = bpy.context.evaluated_depsgraph_get()
         lb = eval_bounds(liq, dg)
@@ -62,8 +62,8 @@ def main():
     check("crema surface grows from f200 to f300", d[300][4] - d[300][3] > d[200][4] - d[200][3] and (d[300][4] - d[300][3]) > 0.060,
           f"width f200={(d[200][4]-d[200][3])*1000:.1f} mm, f300={(d[300][4]-d[300][3])*1000:.1f} mm")
     check("streams closed at f150 (before brew) and open at f260", d[150][6] < 0.01 and d[260][6] > 0.99, f"bevel_factor_end {d[150][6]:.2f} -> {d[260][6]:.2f}")
-    check("steam density 0 at f150/f200 and active by f300/f400", d[150][7] < 0.01 and d[200][7] < 0.01 and d[300][7] > 50 and d[400][7] > 100,
-          f"{d[150][7]:.1f} / {d[200][7]:.1f} / {d[300][7]:.1f} / {d[400][7]:.1f}")
+    check("steam density 0 at f150/f200, active by f300, soft during cup carry f400, strong again by f412", d[150][7] < 0.01 and d[200][7] < 0.01 and d[300][7] > 50 and d[400][7] > 30 and d[412][7] > 100,
+          f"{d[150][7]:.1f} / {d[200][7]:.1f} / {d[300][7]:.1f} / {d[400][7]:.1f} / {d[412][7]:.1f}")
     check("stream tube geometry exists on both spouts", len(sL.data.splines) == 1 and len(sR.data.splines) == 1 and sL.data.bevel_depth > 0.001)
     check("zero fluid/bake modifiers in file", len([m for o in bpy.data.objects for m in o.modifiers if m.type == "FLUID"]) == 0)
     lines.append(f"SUMMARY: {len([l for l in lines if l.startswith('[PASS]')])} passed, {len(fails)} failed")
