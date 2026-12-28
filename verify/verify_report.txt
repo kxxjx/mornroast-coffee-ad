@@ -39,6 +39,6 @@ blender_version: 5.3.1
 [PASS] no linked libraries (self-contained single .blend) :: libraries=0
 [PASS] no external image textures required (100% procedural materials) :: file images=0
 [PASS] no un-baked Mantaflow modifiers (deterministic keyframed FX; zero-rebake on any machine) :: fluid modifiers=0
-INVENTORY: objects=242 meshes=207 lights=8 cameras=3 materials=28 actions=46 collections=8
+INVENTORY: objects=242 meshes=207 lights=8 cameras=3 materials=28 actions=47 collections=8
 COLLECTIONS: 01_MACHINE, 02_CUP, 03_SET, 04_LIGHTS, 05_CAMERAS, 06_TITLE, 07_FX_STEAM, 08_HELPERS
 SUMMARY: 38 passed, 0 failed

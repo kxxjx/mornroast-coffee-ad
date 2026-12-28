@@ -350,9 +350,9 @@ def animate_fx(fx, cams, mats):
 def animate_steam(mats):
     nt = mats["steam"].node_tree
     val = nt.nodes["DensityScale"].outputs[0]
-    # v1.1: steam breathes with the cup — stays soft while the cup is carried aside, then blooms on the counter
+    # v1.2: steam breathes with the cup — stays soft while the cup is carried aside, then blooms on the counter
     for f, v in ((1, 0.0), (282, 0.0), (292, 45.0), (312, 130.0), (350, 145.0), (368, 145.0),
-                 (378, 50.0), (392, 35.0), (398, 45.0), (403, 60.0), (412, 130.0), (424, 168.0), (432, 182.0)):
+                 (380, 45.0), (392, 35.0), (400, 42.0), (404, 55.0), (408, 95.0), (414, 140.0), (424, 168.0), (432, 184.0)):
         val.default_value = v
         nt.keyframe_insert(data_path='nodes["DensityScale"].outputs[0].default_value', frame=f)
     drift = nt.nodes["SteamDrift"]
@@ -371,10 +371,16 @@ def animate_steam(mats):
 
 
 def animate_cup_move(fx, steam=None, lights=None):
-    """v1.1 — after the last tail drop lands (f366), lift the finished cup off the drip tray and set it
+    """v1.2 — after the last tail drop lands (f366), lift the finished cup off the drip tray and set it
     down on the walnut counter beside the machine (front-right). Everything attached to the cup
     (porcelain, handle, coffee liquid, crema, swirl control, steam plume, cup follow-spot) rides a
-    dedicated CUP_Root empty; existing per-object keyframes stay local and untouched."""
+    dedicated CUP_Root empty; existing per-object keyframes stay local and untouched.
+
+    Motion: ONE continuous cubic-Bezier arc in 3D (no 90-degree corner, no stop-and-go), timed with a
+    quintic smootherstep so velocity AND acceleration are zero at both ends. The cup rises off the tray,
+    sweeps forward around the steam-wand tip at full height, then eases down onto a spot on the right
+    counter that is clear of every linen edge and coffee bean (the single bean that used to sit in the
+    landing zone is relocated at the S02->S03 cut in animate_beans_s03)."""
     root = bpy.data.objects.get("CUP_Root")
     if root is None:
         root = bpy.data.objects.new("CUP_Root", None)
@@ -393,40 +399,34 @@ def animate_cup_move(fx, steam=None, lights=None):
         # root sits at the world origin with identity transform -> parenting preserves world pose exactly
         ob.matrix_parent_inverse.identity()
 
-    # absolute cup-base waypoints: off the drip tray, forward in front of the steam wand, then right onto the counter
-    START = Vector((0.000, -0.205, 0.038))
-    MID = Vector((0.000, -0.385, 0.060))     # clear of steam-wand tip (0.142, -0.273) and tray lip
-    END = Vector((0.335, -0.300, 0.000))     # walnut counter, right of the linen napkin
-    LIFT = 0.012                              # extra soft arc on the rightward move
-    F0, F_END = 368, 400                      # last drip lands f366; 32 frames = 1.33 s carry
-    TA = 0.40                                 # fraction of the move spent going forward
+    # absolute cup-base control points (world): start on tray -> lift/forward -> sweep right -> settle on counter
+    P0 = Vector((0.000, -0.205, 0.038))      # on drip grille (start)
+    P3 = Vector((0.350, -0.322, 0.000))      # walnut counter, right of napkin, >= 3 cm clear of every bean
+    P1 = Vector((0.000, -0.355, 0.085))      # rises off tray, clears steam-wand tip (0.142,-0.273,0.070)
+    P2 = Vector((0.240, -0.405, 0.090))      # full-height forward sweep in front of the wand
+    F0, F_END = 368, 404                      # last drip lands f366; 36 frames = 1.50 s single eased arc
+
+    def _bez(s):
+        q = 1.0 - s
+        return (P0 * (q * q * q) + P1 * (3.0 * q * q * s) + P2 * (3.0 * q * s * s) + P3 * (s * s * s))
 
     def _abs_pos(f):
         t = (f - F0) / float(F_END - F0)
         t = max(0.0, min(1.0, t))
-        s1 = min(t / TA, 1.0)
-        s1 = s1 * s1 * (3.0 - 2.0 * s1)
-        s2 = max(0.0, (t - TA) / (1.0 - TA))
-        s2 = min(max(s2, 0.0), 1.0)
-        s2 = s2 * s2 * (3.0 - 2.0 * s2)
-        if s2 <= 0.0:
-            pos = START.lerp(MID, s1)
-        else:
-            pos = MID.lerp(END, s2)
-            pos.z += LIFT * math.sin(math.pi * s2)
-        return pos
+        s = t * t * t * (t * (t * 6.0 - 15.0) + 10.0)   # quintic smootherstep: C2-continuous ease in/out
+        return _bez(s)
 
     root.location = (0.0, 0.0, 0.0)
     root.keyframe_insert("location", frame=1)
     root.keyframe_insert("location", frame=F0 - 1)
     for f in range(F0, F_END + 1):
         pos = _abs_pos(f)
-        root.location = (pos.x, pos.y - START.y, pos.z - START.z)
+        root.location = (pos.x, pos.y - P0.y, pos.z - P0.z)
         root.keyframe_insert("location", frame=f)
-    root.location = (END.x, END.y - START.y, END.z - START.z)
+    root.location = (P3.x, P3.y - P0.y, P3.z - P0.z)
     root.keyframe_insert("location", frame=F_END + 6)
     root.keyframe_insert("location", frame=432)
-    # sampled per frame; linear between samples gives a clean eased arc without overshoot
+    # sampled per frame; linear between samples gives the exact smooth curve without overshoot
     act = root.animation_data.action if root.animation_data else None
     if act:
         fcs = []
@@ -447,6 +447,39 @@ def animate_cup_move(fx, steam=None, lights=None):
     return root
 
 
+def animate_beans_s03():
+    """v1.2 — clear the S03 landing zone: SET_Bean_08 at (0.315,-0.330) sat inside the cup's landing footprint.
+    Relocate it in front-left to (0.250,-0.440) with a CONSTANT jump exactly at the S02->S03 cut (f289),
+    when the camera is on the S03 close-up and the right-hand counter is still out of frame.
+    Frames 1-288 keep the original bean layout, so S01/S02 playback is unchanged."""
+    ob = bpy.data.objects.get("SET_Bean_08")
+    if ob is None:
+        return
+    old = tuple(ob.location)
+    new = (0.250, -0.440, old[2])
+    ob.location = old
+    ob.keyframe_insert("location", frame=1)
+    ob.location = new
+    ob.keyframe_insert("location", frame=289)
+    act = ob.animation_data.action if ob.animation_data else None
+    if act:
+        fcs = []
+        if hasattr(act, "fcurves") and len(getattr(act, "fcurves", [])) > 0:
+            fcs = list(act.fcurves)
+        else:
+            try:
+                for layer in act.layers:
+                    for strip in layer.strips:
+                        for bag in strip.channelbags:
+                            fcs.extend(bag.fcurves)
+            except Exception:
+                pass
+        for fc in fcs:
+            for kp in fc.keyframe_points:
+                kp.interpolation = "CONSTANT"
+            fc.update()
+
+
 def animate_all(cams, arm, fx, mats, lights=None, steam=None):
     animate_cameras(cams)
     animate_rig(arm)
@@ -455,3 +488,4 @@ def animate_all(cams, arm, fx, mats, lights=None, steam=None):
     if steam is not None:
         animate_steam(mats)
     animate_cup_move(fx, steam=steam, lights=lights)
+    animate_beans_s03()

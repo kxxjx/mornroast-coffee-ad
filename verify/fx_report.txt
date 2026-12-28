@@ -3,15 +3,21 @@ frame 150: liquid top_z= 46.65 mm (bottom 45.80)  crema width=  0.0 mm top_z= 46
 frame 200: liquid top_z= 53.25 mm (bottom 45.80)  crema width= 20.6 mm top_z= 54.34 mm  stream_end=1.00  steam_density=0.0
 frame 260: liquid top_z= 83.68 mm (bottom 45.80)  crema width= 70.5 mm top_z= 84.73 mm  stream_end=1.00  steam_density=0.0
 frame 300: liquid top_z= 88.50 mm (bottom 45.80)  crema width= 73.6 mm top_z= 89.55 mm  stream_end=0.00  steam_density=79.0
-frame 400: liquid top_z= 50.50 mm (bottom 7.80)  crema width= 73.6 mm top_z= 51.55 mm  stream_end=0.00  steam_density=51.0
-frame 412: liquid top_z= 50.50 mm (bottom 7.80)  crema width= 73.6 mm top_z= 51.55 mm  stream_end=0.00  steam_density=130.0
+frame 400: liquid top_z= 53.58 mm (bottom 10.88)  crema width= 73.6 mm top_z= 54.63 mm  stream_end=0.00  steam_density=42.0
+frame 412: liquid top_z= 50.50 mm (bottom 7.80)  crema width= 73.6 mm top_z= 51.55 mm  stream_end=0.00  steam_density=125.0
 [PASS] f200: coffee liquid mesh exists inside cup (no re-bake) :: top_z=53.2 mm
 [PASS] f260: coffee liquid mesh exists inside cup (no re-bake) :: top_z=83.7 mm
 [PASS] liquid rises monotonically 150 -> 200 -> 260 -> 300 :: 46.7 < 53.2 < 83.7 < 88.5 mm
 [PASS] f260: liquid top stays below cup rim (0.1016 m) and below crema
 [PASS] crema surface grows from f200 to f300 :: width f200=20.6 mm, f300=73.6 mm
 [PASS] streams closed at f150 (before brew) and open at f260 :: bevel_factor_end 0.00 -> 1.00
-[PASS] steam density 0 at f150/f200, active by f300, soft during cup carry f400, strong again by f412 :: 0.0 / 0.0 / 79.0 / 51.0 / 130.0
+[PASS] steam density 0 at f150/f200, active by f300, soft during cup carry f400, strong again by f412 :: 0.0 / 0.0 / 79.0 / 42.0 / 125.0
 [PASS] stream tube geometry exists on both spouts
 [PASS] zero fluid/bake modifiers in file
-SUMMARY: 9 passed, 0 failed
+[PASS] v1.2: SET_Bean_08 jumps at the S02->S03 cut (f288->f289), not during S01/S02, then holds :: f1==f288=True, f289==f432=True, jump=127.8 mm
+[PASS] v1.2: bean relocation uses CONSTANT interpolation (f200 old, f300 new)
+v1.2 cup path clearance scan f360..432: min horizontal body-to-bean gap = 29.8 mm :: f397 vs SET_Bean_10 (cup_xy=(0.331,-0.334) z=0.014, gap=29.8 mm)
+[PASS] v1.2: cup lands on counter (f432) clear of every bean footprint (>= 15 mm edge gap) :: base z=0.00 mm xy=(0.350,-0.322) min edge gap=37.8 mm (SET_Bean_13)
+[PASS] v1.2: cup carry is one smooth eased arc (soft start/stop, bounded speed & acceleration, no corner) :: start_step=0.65 mm/f, end_step=0.10 mm/f, max_speed=24.1 mm/f, max d(v)=2.10 mm/f, max turn=6.9 deg
+[PASS] v1.2: cup never clips any coffee bean during the carry (>= 5 mm body gap when at bean height) :: min gap=29.8 mm :: f397 vs SET_Bean_10 (cup_xy=(0.331,-0.334) z=0.014, gap=29.8 mm)
+SUMMARY: 14 passed, 0 failed

@@ -1,4 +1,4 @@
-source mp4: /home/user/Doubao/chats/38462130542390786/mornroast_vm/07_output/coffee_ad_1080p24.mp4  (10058085 bytes)
+source mp4: /home/user/Doubao/chats/38462130542390786/mornroast_vm/07_output/coffee_ad_1080p24.mp4  (10070324 bytes)
 wrote contact_sheet_S01.png  (1872, 1182)
 wrote contact_sheet_S02.png  (1872, 1182)
 wrote contact_sheet_S03.png  (1872, 1182)
